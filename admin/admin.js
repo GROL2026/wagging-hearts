@@ -50,11 +50,15 @@
   function tab(which) {
     $("pane-teams").hidden = which !== "teams";
     $("pane-photos").hidden = which !== "photos";
+    $("pane-stats").hidden = which !== "stats";
     $("tab-teams").setAttribute("aria-selected", which === "teams");
     $("tab-photos").setAttribute("aria-selected", which === "photos");
+    $("tab-stats").setAttribute("aria-selected", which === "stats");
+    if (which === "stats") initStats();
   }
   $("tab-teams").addEventListener("click", function () { tab("teams"); });
   $("tab-photos").addEventListener("click", function () { tab("photos"); });
+  $("tab-stats").addEventListener("click", function () { tab("stats"); });
 
   // ---------- image resize ----------
   function resize(file, maxSide, quality) {
@@ -196,6 +200,139 @@
       btn.disabled = false; prog.hidden = true; f.reset();
       say(failed ? (done - failed) + " uploaded, " + failed + " failed." : done + " photo" + (done === 1 ? "" : "s") + " uploaded.", !failed);
       loadPhotos();
+    });
+  });
+
+  // ---------- visitor stats (GoatCounter) ----------
+  var GC_HOST = "https://" + (cfg.GOATCOUNTER_CODE || "") + ".goatcounter.com";
+  var statsToken = null;
+  var statsLoaded = false;
+
+  function getToken() {
+    return sb.from("site_settings").select("value").eq("key", "goatcounter_token").maybeSingle().then(function (r) {
+      if (r.error) throw r.error;
+      return r.data ? r.data.value : null;
+    });
+  }
+  function gc(path) {
+    return fetch(GC_HOST + "/api/v0/" + path, { headers: { Authorization: "Bearer " + statsToken, Accept: "application/json" } })
+      .then(function (r) {
+        if (r.status === 401 || r.status === 403) throw new Error("auth");
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
+  }
+  function pause(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function setStatsMsg(text, isErr) {
+    var m = $("stats-msg");
+    m.className = text ? "msg " + (isErr ? "err" : "ok") : "";
+    m.textContent = text || "";
+  }
+  function showStatsSetup(show) {
+    $("stats-setup").hidden = !show;
+    $("stats-view").hidden = show;
+  }
+  function initStats() {
+    if (!cfg.GOATCOUNTER_CODE) {
+      showStatsSetup(false);
+      $("stats-view").hidden = true;
+      $("stats-setup").hidden = false;
+      $("stats-setup").innerHTML = "<h2>Stats not set up</h2><p>Add the GoatCounter code to js/config.js.</p>";
+      return;
+    }
+    $("stats-open").href = GC_HOST + "/";
+    if (statsToken && statsLoaded) return;
+    getToken().then(function (t) {
+      if (!t) { statsToken = null; showStatsSetup(true); return; }
+      statsToken = t; showStatsSetup(false); loadStats();
+    }).catch(function (err) {
+      showStatsSetup(false);
+      setStatsMsg("Could not read the saved token: " + (err.message || err), true);
+    });
+  }
+  function fillList(id, items) {
+    var ol = $(id); ol.textContent = "";
+    if (!items.length) { ol.appendChild(el("li", {}, [el("span", { text: "No data yet" })])); return; }
+    var max = Math.max.apply(null, items.map(function (i) { return i.count; })) || 1;
+    items.forEach(function (i) {
+      var bar = el("i", { style: "width:" + Math.max(3, Math.round(i.count / max * 100)) + "%" });
+      ol.appendChild(el("li", {}, [bar, el("span", { text: i.label }), el("b", { text: String(i.count) })]));
+    });
+  }
+  function rowsOf(res, key) {
+    var arr = (res && res[key]) || [];
+    return arr.map(function (s) {
+      return { label: s.name || s.path || s.id || "(unknown)", count: s.count || 0 };
+    }).filter(function (x) { return x.count > 0; });
+  }
+  function loadStats() {
+    var days = parseInt($("stats-range").value, 10) || 30;
+    var end = new Date();
+    var start = new Date(end.getTime() - days * 86400000);
+    function iso(d) { return d.toISOString().replace(/\.\d+Z$/, "Z"); }
+    var q = "start=" + encodeURIComponent(iso(start)) + "&end=" + encodeURIComponent(iso(end));
+    setStatsMsg("Loading stats…", false);
+    var failed = [];
+    function safe(name, path, fn) {
+      return gc(path).then(fn).catch(function (err) {
+        if (err.message === "auth") throw err;
+        failed.push(name);
+      }).then(function () { return pause(300); });
+    }
+    safe("totals", "stats/total?" + q, function (res) {
+      var total = res.total_utc != null ? res.total_utc : (res.total || 0);
+      var series = res.stats || [];
+      var sum = 0, days_with = 0;
+      series.forEach(function (s) {
+        var d = s.daily != null ? s.daily : (s.hourly || []).reduce(function (a, b) { return a + b; }, 0);
+        sum += d; if (d > 0) days_with++;
+      });
+      var cards = $("stats-cards"); cards.textContent = "";
+      [[String(total), "visits in this period"], [String(days_with ? Math.round(total / Math.max(1, series.length) * 10) / 10 : 0), "average per day"]].forEach(function (c) {
+        cards.appendChild(el("div", { "class": "statcard" }, [el("b", { text: c[0] }), el("span", { text: c[1] })]));
+      });
+      var bars = $("stats-days"); bars.textContent = "";
+      var vals = series.map(function (s) { return s.daily != null ? s.daily : (s.hourly || []).reduce(function (a, b) { return a + b; }, 0); });
+      var max = Math.max.apply(null, vals.concat([1]));
+      series.forEach(function (s, i) {
+        bars.appendChild(el("div", { style: "height:" + Math.max(2, Math.round(vals[i] / max * 100)) + "%", title: s.day + ": " + vals[i] }));
+      });
+    }).then(function () {
+      return safe("pages", "stats/hits?limit=10&" + q, function (res) {
+        fillList("stats-pages", (res.hits || []).map(function (h) { return { label: h.path, count: h.count || 0 }; }));
+      });
+    }).then(function () {
+      return safe("referrers", "stats/toprefs?limit=10&" + q, function (res) { fillList("stats-refs", rowsOf(res, "stats")); });
+    }).then(function () {
+      return safe("countries", "stats/locations?limit=10&" + q, function (res) { fillList("stats-locations", rowsOf(res, "stats")); });
+    }).then(function () {
+      return safe("browsers", "stats/browsers?limit=10&" + q, function (res) { fillList("stats-browsers", rowsOf(res, "stats")); });
+    }).then(function () {
+      return safe("systems", "stats/systems?limit=10&" + q, function (res) { fillList("stats-systems", rowsOf(res, "stats")); });
+    }).then(function () {
+      statsLoaded = true;
+      setStatsMsg(failed.length ? "Some sections could not load: " + failed.join(", ") + "." : "", !!failed.length);
+    }).catch(function (err) {
+      statsLoaded = false;
+      setStatsMsg(err.message === "auth" ? "GoatCounter rejected the token. Click Disconnect, then paste a new one." : "Could not load stats: " + (err.message || err), true);
+    });
+  }
+  $("stats-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = e.target.token.value.trim();
+    if (!t) return;
+    sb.from("site_settings").upsert({ key: "goatcounter_token", value: t }).then(function (r) {
+      if (r.error) return say("Could not save the token: " + r.error.message, false);
+      e.target.reset(); statsToken = t; statsLoaded = false; showStatsSetup(false); loadStats();
+    });
+  });
+  $("stats-refresh").addEventListener("click", loadStats);
+  $("stats-range").addEventListener("change", loadStats);
+  $("stats-disconnect").addEventListener("click", function () {
+    if (!window.confirm("Remove the saved GoatCounter token?")) return;
+    sb.from("site_settings").delete().eq("key", "goatcounter_token").then(function (r) {
+      if (r.error) return say("Could not remove the token: " + r.error.message, false);
+      statsToken = null; statsLoaded = false; setStatsMsg("", false); showStatsSetup(true);
     });
   });
 })();

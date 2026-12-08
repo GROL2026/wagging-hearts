@@ -6,6 +6,21 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Admin | Wagging Hearts Club</title>
 <link rel="stylesheet" href="../css/style.css">
+<style>
+.statcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px}
+.statcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.statcard b{display:block;font-size:1.9rem;font-family:Georgia,serif}
+.statcard span{color:var(--muted);font-size:.9rem}
+.statgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.statgrid h3,.panel h3{margin:0 0 10px;font-size:1.15rem}
+.toplist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.toplist li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:5px 8px;border-radius:6px;overflow:hidden;font-size:.95rem}
+.toplist li i{position:absolute;inset:0 auto 0 0;background:var(--sand);z-index:0}
+.toplist li span{position:relative;z-index:1;overflow-wrap:anywhere}
+.toplist li b{position:relative;z-index:1;font-weight:600}
+.daybars{display:flex;align-items:flex-end;gap:2px;height:120px}
+.daybars div{flex:1;background:var(--teal);border-radius:3px 3px 0 0;min-height:2px}
+</style>
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="brand" href="../index.html">Wagging Hearts <span>Club</span></a><span>Admin</span></div></header>
@@ -26,6 +41,7 @@
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tab-teams" aria-selected="true">Teams</button>
         <button type="button" role="tab" id="tab-photos" aria-selected="false">Photos</button>
+        <button type="button" role="tab" id="tab-stats" aria-selected="false">Stats</button>
       </div>
       <button class="btn ghost small" id="signout" type="button">Sign out</button>
     </div>
@@ -64,6 +80,43 @@
       </div>
       <h2>All photos</h2>
       <div class="pgrid" id="photo-list"></div>
+    </div>
+
+    <div id="pane-stats" hidden>
+      <div class="panel" id="stats-setup" hidden>
+        <h2>Connect visitor stats</h2>
+        <p>Paste a read-only GoatCounter API token once. It is stored privately in the database and only the admins can read it.</p>
+        <form class="stack" id="stats-form">
+          <label>GoatCounter API token <input name="token" type="password" autocomplete="off" required></label>
+          <button class="btn" type="submit">Save and show stats</button>
+        </form>
+      </div>
+      <div id="stats-view" hidden>
+        <div class="admin-bar">
+          <label style="display:flex;gap:8px;align-items:center">Show
+            <select id="stats-range" style="width:auto">
+              <option value="7">last 7 days</option>
+              <option value="30" selected>last 30 days</option>
+              <option value="90">last 90 days</option>
+            </select>
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn ghost small" id="stats-open" target="_blank" rel="noopener">Open full GoatCounter</a>
+            <button class="btn ghost small" id="stats-refresh" type="button">Refresh</button>
+            <button class="btn ghost small" id="stats-disconnect" type="button">Disconnect</button>
+          </div>
+        </div>
+        <div id="stats-msg" role="status"></div>
+        <div class="statcards" id="stats-cards"></div>
+        <div class="panel"><h3>Visits per day</h3><div class="daybars" id="stats-days"></div></div>
+        <div class="statgrid">
+          <div class="panel"><h3>Top pages</h3><ol class="toplist" id="stats-pages"></ol></div>
+          <div class="panel"><h3>Where visitors come from</h3><ol class="toplist" id="stats-refs"></ol></div>
+          <div class="panel"><h3>Countries</h3><ol class="toplist" id="stats-locations"></ol></div>
+          <div class="panel"><h3>Browsers</h3><ol class="toplist" id="stats-browsers"></ol></div>
+          <div class="panel"><h3>Devices and systems</h3><ol class="toplist" id="stats-systems"></ol></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
