@@ -276,7 +276,7 @@
     function safe(name, path, fn) {
       return gc(path).then(fn).catch(function (err) {
         if (err.message === "auth") throw err;
-        failed.push(name);
+        failed.push(name + " (" + (err.message || err) + ")");
       }).then(function () { return pause(300); });
     }
     safe("totals", "stats/total?" + q, function (res) {
