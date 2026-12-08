@@ -6,7 +6,10 @@
 <title>Wagging Hearts Club | Therapy Dogs in Northeast Ohio</title>
 <meta name="description" content="Wagging Hearts Club is a therapy dog chapter of Bright and Beautiful Therapy Dogs. Bringing smiles, one wag at a time.">
 <link rel="stylesheet" href="css/style.css">
-
+<style>
+.qrbox{width:190px;margin:12px auto;background:#fff;padding:10px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.qrbox svg{display:block;width:100%;height:auto}
+</style>
 </head>
 <body data-page="home">
 <header class="site" id="site-header"></header>
@@ -49,10 +52,30 @@
     <p style="margin-top:14px"><a href="gallery.html">See the full gallery &rarr;</a></p>
   </div>
 </section>
+<section class="block">
+  <div class="wrap" style="text-align:center">
+    <h2>Scan to visit</h2>
+    <div class="qrbox" id="qr" role="img" aria-label="QR code for wagginghearts.fairclouds.com"></div>
+    <p>wagginghearts.fairclouds.com</p>
+  </div>
+</section>
 </main>
 <footer class="site" id="site-footer"></footer>
 <script src="js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="js/site.js"></script>
+<script>
+(function () {
+  var box = document.getElementById("qr");
+  if (!box || !window.qrcode) return;
+  try {
+    var q = window.qrcode(0, "M");
+    q.addData("https://wagginghearts.fairclouds.com");
+    q.make();
+    box.innerHTML = q.createSvgTag({ scalable: true, margin: 2 });
+  } catch (e) { box.parentNode.hidden = true; }
+})();
+</script>
 </body>
 </html>
