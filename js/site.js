@@ -21,8 +21,7 @@
     ["index.html", "Home", "home"],
     ["teams.html", "Our Teams", "teams"],
     ["gallery.html", "Gallery", "gallery"],
-    ["about.html", "About", "about"],
-    ["contact.html", "Contact", "contact"]
+    ["about.html", "About", "about"]
   ];
   var hdr = $("site-header");
   if (hdr) {
@@ -147,42 +146,5 @@
       });
       stripEl.appendChild(track);
     }).catch(function () { stripEl.closest("section").hidden = true; });
-  }
-
-  // ---------- contact form ----------
-  var form = $("contact-form");
-  if (form) {
-    var out = $("contact-out");
-    if (cfg.CONTACT_EMAIL) {
-      var fb = $("contact-fallback");
-      if (fb) { fb.textContent = ""; fb.appendChild(document.createTextNode("Prefer email? ")); fb.appendChild(el("a", { href: "mailto:" + cfg.CONTACT_EMAIL, text: cfg.CONTACT_EMAIL })); }
-    }
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      out.className = ""; out.textContent = "";
-      if (form.website && form.website.value) return; // honeypot
-      if (!cfg.WEB3FORMS_KEY) {
-        out.className = "msg err";
-        out.textContent = "The contact form isn't switched on yet." + (cfg.CONTACT_EMAIL ? " Please email " + cfg.CONTACT_EMAIL + "." : "");
-        return;
-      }
-      var data = {
-        access_key: cfg.WEB3FORMS_KEY,
-        subject: "Wagging Hearts Club website inquiry",
-        name: form.name.value, email: form.email.value, message: form.message.value
-      };
-      var btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data)
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j.success) { out.className = "msg ok"; out.textContent = "Thank you! We'll be in touch soon."; form.reset(); }
-        else throw new Error(j.message || "failed");
-      }).catch(function () {
-        out.className = "msg err"; out.textContent = "Sorry, that didn't send. Please try again later.";
-      }).then(function () { btn.disabled = false; });
-    });
   }
 })();
