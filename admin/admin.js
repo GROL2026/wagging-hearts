@@ -284,13 +284,14 @@
       }).then(function () { return pause(300); });
     }
     safe("totals", "stats/total?" + q, function (res) {
-      var total = res.total_utc != null ? res.total_utc : (res.total || 0);
+      var total = 0;
       var series = res.stats || [];
       var sum = 0, days_with = 0;
       series.forEach(function (s) {
         var d = s.daily != null ? s.daily : (s.hourly || []).reduce(function (a, b) { return a + b; }, 0);
         sum += d; if (d > 0) days_with++;
       });
+      total = sum;
       var cards = $("stats-cards"); cards.textContent = "";
       [[String(total), "visits in this period"], [String(days_with ? Math.round(total / Math.max(1, series.length) * 10) / 10 : 0), "average per day"]].forEach(function (c) {
         cards.appendChild(el("div", { "class": "statcard" }, [el("b", { text: c[0] }), el("span", { text: c[1] })]));
