@@ -2,330 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wagging Hearts Club</title>
-<meta name="description" content="Wagging Hearts Club. Coming soon.">
-<style>
-  :root { color-scheme: light; --orange: #e0782b; --orange-dark: #c4601a; --cream: #fffaf2; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0; display: flex; flex-direction: column; min-height: 100vh;
-    font-family: Georgia, "Times New Roman", serif; color: #2b2b2b;
-    background: linear-gradient(#fdf1e2 0%, #fffaf2 55%, #e9f3d9 100%);
-    line-height: 1.6; overflow-x: hidden;
-  }
-  main { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; max-width: 720px; width: 100%; margin: 0 auto; padding: 40px 24px 8px; text-align: center; }
-  .heart { font-size: 48px; }
-  h1 { font-size: 56px; line-height: 1.1; margin: 0 0 14px; color: #8a3b2a; }
-  .tag { font-size: 22px; font-style: italic; margin: 0 0 26px; }
-  p { font-size: 18px; margin: 0 0 14px; }
-  .soon { margin: 0; font-size: 28px; font-style: italic; color: #6b5a48; letter-spacing: .02em; }
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wagging Hearts Club | Therapy Dogs in Northeast Ohio</title>
+<meta name="description" content="Wagging Hearts Club is a therapy dog chapter of Bright and Beautiful Therapy Dogs. Bringing smiles, one wag at a time.">
+<link rel="stylesheet" href="css/style.css">
 
-  /* Permanent QR code, upper right */
-  .qr { position: absolute; top: 16px; right: 16px; z-index: 10; display: block; width: 116px; padding: 8px 8px 4px; background: #fff; border: 2px solid #8a3b2a; border-radius: 12px; text-align: center; text-decoration: none; color: #8a3b2a; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
-  .qr svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
-  .qr span { display: block; margin-top: 3px; font: italic 700 12px/1.2 Georgia, serif; }
-
-  /* The yard: grass strip with the dog running across it */
-  .yard { position: relative; flex: 0 0 auto; height: 190px; overflow: hidden; }
-  .grass { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #8fc468; border-top: 4px solid #79b252; }
-  .grass::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px;
-    background: radial-gradient(circle at 8px 14px, #79b252 8px, transparent 9px) 0 0 / 22px 14px repeat-x; }
-  .runner { position: absolute; bottom: 20px; left: 0; width: 230px; height: 150px; animation: run 9s linear infinite; will-change: transform; }
-  @keyframes run { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 40px)); } }
-  .bounce { animation: bounce .36s ease-in-out infinite; transform-origin: 110px 130px; filter: drop-shadow(0 0 1.2px rgba(110,80,40,.75)) drop-shadow(0 0 .6px rgba(110,80,40,.6)); }
-  @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
-
-  .leg { transform-box: fill-box; transform-origin: 50% 8%; }
-  .legA { animation: swingA .36s ease-in-out infinite; }
-  .legB { animation: swingB .36s ease-in-out infinite; }
-  @keyframes swingA { 0%,100% { transform: rotate(38deg); } 50% { transform: rotate(-38deg); } }
-  @keyframes swingB { 0%,100% { transform: rotate(-38deg); } 50% { transform: rotate(38deg); } }
-  .ear { transform-box: fill-box; transform-origin: 80% 5%; animation: flap .36s ease-in-out infinite; }
-  @keyframes flap { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-12deg); } }
-  .tail { transform-box: fill-box; transform-origin: 90% 80%; animation: wag .14s ease-in-out infinite alternate; }
-  @keyframes wag { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
-  .tongue { transform-box: fill-box; transform-origin: 50% 0%; animation: pant .36s ease-in-out infinite; }
-  @keyframes pant { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.25); } }
-  .shadow { animation: shadow .36s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  @keyframes shadow { 0%,100% { transform: scaleX(1); opacity: .28; } 50% { transform: scaleX(.8); opacity: .18; } }
-
-  .pop { position: absolute; font-size: 22px; opacity: 0; animation: pop 1.6s ease-out infinite; }
-  @keyframes pop { 0% { opacity: 0; transform: translateY(0); } 5% { opacity: .9; } 22% { opacity: 0; transform: translateY(-46px); } 100% { opacity: 0; } }
-
-
-  @media (prefers-reduced-motion: reduce) {
-    .runner { animation: none; left: calc(50% - 115px); }
-    .bounce, .leg, .ear, .tail, .tongue, .shadow, .pop { animation: none; }
-    .legA { transform: rotate(14deg); } .legB { transform: rotate(-14deg); }
-    .pop { display: none; }
-  }
-  @media (max-width: 480px) { h1 { font-size: 38px; } .soon { font-size: 22px; } .qr { width: 92px; top: 10px; right: 10px; padding: 6px 6px 3px; } .qr span { font-size: 10px; } }
-
-  /* Surprise scenes: little on-theme things that pop up at random places */
-  #fun { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
-  .fx { position: fixed; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; }
-  .fx svg { display: block; overflow: visible; }
-  .flap { animation: flapw .22s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 30px 25px; }
-  @keyframes flapw { from { transform: scaleX(1); } to { transform: scaleX(.22); } }
-  .wing { animation: wingf .26s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 30px 22px; }
-  @keyframes wingf { from { transform: rotate(-28deg); } to { transform: rotate(34deg); } }
-  .zz { font: italic 700 18px Georgia, serif; fill: #6b7fb3; opacity: 0; animation: zrise 2.4s ease-out infinite; }
-  .zz:nth-of-type(2) { animation-delay: .8s; font-size: 14px; } .zz:nth-of-type(3) { animation-delay: 1.6s; font-size: 11px; }
-  @keyframes zrise { 0% { opacity: 0; transform: translate(0,6px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(10px,-22px); } }
-  .earw { animation: earw .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
-  @keyframes earw { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
-  .bubble { position: fixed; left: 0; top: 0; padding: 8px 16px; background: #fff; border: 2px solid #8a3b2a; border-radius: 20px; font: italic 700 22px Georgia, serif; color: #8a3b2a; white-space: nowrap; }
-  .bubble::after { content: ""; position: absolute; left: 22px; bottom: -9px; width: 14px; height: 14px; background: #fff; border-right: 2px solid #8a3b2a; border-bottom: 2px solid #8a3b2a; transform: rotate(45deg); }
-</style>
 </head>
-<body>
-<a class="qr" href="https://wagginghearts.fairclouds.com" aria-label="QR code for wagginghearts.fairclouds.com">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-hidden="true"><path stroke="#8a3b2a" d="M0 0.5h7m1 0h1m5 0h1m2 0h2m11 0h7m-37 1h1m5 0h1m2 0h6m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h2m2 0h1m3 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m2 0h2m2 0h1m2 0h2m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h1m1 0h3m3 0h1m3 0h3m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h1m1 0h3m1 0h1m1 0h4m3 0h3m-24 1h2m2 0h4m2 0h3m1 0h2m1 0h3m5 0h1m1 0h1m1 0h1m1 0h1m-36 1h1m1 0h2m3 0h1m1 0h2m2 0h1m6 0h2m1 0h2m4 0h1m1 0h1m1 0h1m-33 1h1m3 0h1m1 0h2m2 0h3m6 0h1m2 0h3m3 0h1m3 0h3m-37 1h1m1 0h3m3 0h1m2 0h1m3 0h3m2 0h5m1 0h3m1 0h1m2 0h1m-34 1h2m3 0h2m1 0h3m6 0h3m1 0h2m5 0h1m1 0h1m2 0h1m-34 1h3m1 0h2m1 0h2m1 0h3m3 0h2m3 0h1m2 0h1m1 0h4m1 0h1m2 0h1m-33 1h3m1 0h4m1 0h2m1 0h1m1 0h1m4 0h1m2 0h2m1 0h1m1 0h3m1 0h1m1 0h2m-34 1h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m4 0h2m1 0h1m2 0h1m3 0h3m-30 1h1m2 0h1m1 0h2m3 0h2m6 0h3m2 0h2m1 0h1m1 0h3m-37 1h2m1 0h3m2 0h1m1 0h2m2 0h1m2 0h6m1 0h1m1 0h3m2 0h1m1 0h1m-33 1h1m1 0h1m1 0h3m1 0h1m3 0h1m2 0h2m3 0h2m1 0h2m1 0h1m1 0h3m4 0h1m-37 1h3m1 0h1m2 0h3m4 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h3m2 0h1m-37 1h1m2 0h4m2 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h3m1 0h8m-37 1h1m3 0h1m2 0h2m1 0h3m2 0h2m2 0h2m2 0h1m1 0h4m2 0h4m-35 1h1m1 0h1m2 0h4m1 0h2m1 0h6m1 0h4m1 0h3m1 0h1m3 0h4m-35 1h1m1 0h1m4 0h2m1 0h5m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m-34 1h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h3m5 0h3m-34 1h2m1 0h1m8 0h2m2 0h1m1 0h1m2 0h2m7 0h1m2 0h2m-35 1h1m2 0h1m2 0h2m1 0h1m1 0h2m7 0h9m1 0h2m2 0h1m1 0h1m-37 1h1m2 0h2m5 0h1m1 0h1m2 0h3m1 0h5m4 0h2m1 0h1m1 0h3m-36 1h1m1 0h2m1 0h3m1 0h3m2 0h1m2 0h1m2 0h2m1 0h12m1 0h1m-29 1h2m4 0h1m2 0h1m5 0h2m3 0h1m3 0h2m-34 1h7m2 0h2m1 0h2m4 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m2 0h2m1 0h1m3 0h3m2 0h2m2 0h2m3 0h2m1 0h2m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h4m4 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m2 0h1m-31 1h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m2 0h1m6 0h2m1 0h1m1 0h1m4 0h1m-37 1h1m5 0h1m4 0h1m7 0h3m2 0h1m3 0h1m2 0h1m1 0h1m2 0h1m-37 1h7m2 0h4m1 0h2m2 0h4m1 0h1m4 0h6m2 0h1"/></svg>
-  <span>Scan to visit</span>
-</a>
+<body data-page="home">
+<header class="site" id="site-header"></header>
 <main>
-  <h1>Wagging Hearts Club</h1>
-  <p class="soon">Coming soon</p>
-</main>
-
-<div class="yard" role="img" aria-label="A cartoon orange and white Brittany spaniel running happily across the grass">
-  <div class="runner">
-    <svg viewBox="0 0 230 150" width="230" height="150" aria-hidden="true">
-      <ellipse class="shadow" cx="112" cy="140" rx="62" ry="6" fill="#2f4a1f"/>
-      <g class="bounce">
-        <!-- far legs (darker, behind the body) -->
-        <g class="leg legB"><rect x="150" y="82" width="13" height="46" rx="6.5" fill="#f1e3cf"/><ellipse cx="158" cy="129" rx="10" ry="6" fill="#fff"/></g>
-        <g class="leg legA"><rect x="64" y="82" width="13" height="46" rx="6.5" fill="#f1e3cf"/><ellipse cx="72" cy="129" rx="10" ry="6" fill="#fff"/></g>
-
-        <!-- tail: a short Brittany stub -->
-        <g class="tail"><path d="M44 66 Q30 52 34 40 Q42 44 52 58 Z" fill="#e0782b"/><circle cx="34" cy="41" r="4" fill="#fff"/></g>
-
-        <!-- body -->
-        <ellipse cx="102" cy="76" rx="62" ry="31" fill="#ffffff"/>
-        <path d="M50 70 Q66 40 104 44 Q140 46 150 70 Q118 58 92 62 Q66 64 50 70 Z" fill="#e0782b"/>
-        <!-- roan flecks -->
-        <g fill="#e0782b"><circle cx="86" cy="86" r="2.4"/><circle cx="100" cy="90" r="2"/><circle cx="116" cy="84" r="2.4"/><circle cx="126" cy="92" r="2"/><circle cx="74" cy="80" r="2"/><circle cx="108" cy="98" r="1.8"/><circle cx="136" cy="80" r="1.8"/></g>
-
-        <!-- near legs -->
-        <g class="leg legA"><rect x="134" y="84" width="14" height="46" rx="7" fill="#ffffff"/><ellipse cx="141" cy="131" rx="11" ry="6.5" fill="#ffffff"/><circle cx="138" cy="122" r="2" fill="#e0782b"/></g>
-        <g class="leg legB"><rect x="78" y="84" width="14" height="46" rx="7" fill="#ffffff"/><ellipse cx="85" cy="131" rx="11" ry="6.5" fill="#ffffff"/><circle cx="82" cy="122" r="2" fill="#e0782b"/></g>
-
-        <!-- neck + head -->
-        <path d="M130 60 Q150 36 166 38 L172 78 Q150 82 132 78 Z" fill="#ffffff"/>
-        <ellipse cx="168" cy="52" rx="26" ry="23" fill="#ffffff"/>
-        <!-- orange patch over the eye -->
-        <path d="M150 38 Q160 26 176 32 Q172 46 160 48 Q150 50 150 38 Z" fill="#e0782b"/>
-        <!-- muzzle -->
-        <ellipse cx="192" cy="62" rx="19" ry="13" fill="#ffffff"/>
-        <ellipse cx="206" cy="57" rx="6.5" ry="5" fill="#3b2a24"/>
-        <ellipse cx="204.5" cy="55.5" rx="2" ry="1.2" fill="#ffffff" opacity=".7"/>
-        <path d="M200 66 Q194 74 186 70" fill="none" stroke="#3b2a24" stroke-width="2" stroke-linecap="round"/>
-        <!-- tongue -->
-        <g class="tongue"><path d="M192 70 Q190 86 184 84 Q180 76 186 70 Z" fill="#ff7a8a"/><path d="M187 72 L186 80" stroke="#e85a6e" stroke-width="1.4" stroke-linecap="round"/></g>
-        <!-- eye -->
-        <ellipse cx="180" cy="46" rx="6" ry="6.6" fill="#3b2a24"/>
-        <circle cx="182" cy="43.6" r="2.3" fill="#ffffff"/><circle cx="178.4" cy="48.6" r="1" fill="#ffffff"/>
-        <!-- cheek blush -->
-        <ellipse cx="176" cy="62" rx="5" ry="3" fill="#ff9aa8" opacity=".45"/>
-        <!-- big floppy ear -->
-        <g class="ear"><path d="M150 30 Q132 34 134 62 Q136 82 150 86 Q164 76 164 54 Q164 34 150 30 Z" fill="#e0782b"/><path d="M148 38 Q140 48 142 66" fill="none" stroke="#c4601a" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>
-      </g>
-    </svg>
-    <span class="pop" style="left:60px; bottom:92px; animation-delay:.2s">&#10084;&#65039;</span>
-    <span class="pop" style="left:30px; bottom:104px; animation-delay:.9s">&#10084;&#65039;</span>
+<section class="hero">
+  <div class="wrap">
+    <h1>Wagging Hearts Club</h1>
+    <p class="tag">Bringing smiles, one wag at a time.</p>
+    <a class="btn" href="contact.html">Request a visit</a>
+    <a class="btn ghost" href="teams.html">Meet our teams</a>
   </div>
-  <div class="grass"></div>
-</div>
-<div id="fun" aria-hidden="true"></div>
-<script>
-(function () {
-  var layer = document.getElementById('fun');
-  if (!layer) return;
-  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = function () { return window.innerWidth; }, H = function () { return window.innerHeight; };
-  var DUR = 10000, GAP = 10000;
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function make(html, st, parent) {
-    var d = document.createElement('div'); d.className = 'fx'; d.innerHTML = html;
-    for (var k in st) d.style[k] = st[k];
-    (parent || layer).appendChild(d); return d;
-  }
-  function go(d, keys, ms, o) { return d.animate(keys, Object.assign({ duration: ms, fill: 'forwards' }, o || {})); }
-  function goRemove(d, keys, ms, o) { var a = go(d, keys, ms, o); a.onfinish = function () { d.remove(); }; return a; }
-  function envelope(a, b) { return [{ offset: 0, opacity: 0 }, { offset: a, opacity: 1 }, { offset: b, opacity: 1 }, { offset: 1, opacity: 0 }]; }
-
-  var PAW = '<svg width="34" height="38" viewBox="0 0 40 44"><g fill="#a97b52"><ellipse cx="20" cy="31" rx="11" ry="9"/><ellipse cx="6.5" cy="19" rx="4.5" ry="6" transform="rotate(-20 6.5 19)"/><ellipse cx="15" cy="10" rx="4.5" ry="6.5"/><ellipse cx="25" cy="10" rx="4.5" ry="6.5"/><ellipse cx="33.5" cy="19" rx="4.5" ry="6" transform="rotate(20 33.5 19)"/></g></svg>';
-  var HEART = function (c, s) { return '<svg width="' + s + '" height="' + (s * .94) + '" viewBox="0 0 32 30"><path d="M16 28C4 19 1 12 1 8c0-4 3-7 7-7 3.5 0 6.5 2 8 5 1.5-3 4.5-5 8-5 4 0 7 3 7 7 0 4-3 11-15 20z" fill="' + c + '"/></svg>'; };
-  var STAR = function (s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 20 20"><path d="M10 0L12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5Z" fill="#ffd45e" stroke="#f2b632" stroke-width="1"/></svg>'; };
-  var PUP_HEAD = '<svg width="100" height="80" viewBox="0 0 100 80"><g class="earw"><ellipse cx="20" cy="46" rx="11" ry="23" fill="#e0782b"/></g><g class="earw" style="animation-delay:.25s"><ellipse cx="80" cy="46" rx="11" ry="23" fill="#e0782b"/></g><circle cx="50" cy="44" r="30" fill="#fff" stroke="#d9c7ae" stroke-width="2"/><path d="M30 24Q44 12 58 20Q50 34 40 34Q28 36 30 24Z" fill="#e0782b"/><circle cx="39" cy="42" r="4.5" fill="#3b2a24"/><circle cx="61" cy="42" r="4.5" fill="#3b2a24"/><circle cx="40.5" cy="40.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="40.5" r="1.5" fill="#fff"/><ellipse cx="50" cy="55" rx="7" ry="5" fill="#3b2a24"/><path d="M50 60Q50 68 43 67M50 60Q50 68 57 67" fill="none" stroke="#3b2a24" stroke-width="2" stroke-linecap="round"/><path d="M46 66Q50 78 54 66Z" fill="#ff7a8a"/></svg>';
-  var SLEEPER = '<ellipse cx="52" cy="50" rx="40" ry="17" fill="#fff" stroke="#d9c7ae" stroke-width="2"/><path d="M26 42Q44 30 66 38Q52 46 34 50Q22 50 26 42Z" fill="#e0782b"/><path d="M16 46Q6 42 8 34Q16 36 20 44Z" fill="#e0782b"/><circle cx="86" cy="46" r="15" fill="#fff" stroke="#d9c7ae" stroke-width="2"/><ellipse cx="78" cy="44" rx="7" ry="13" fill="#e0782b" transform="rotate(15 78 44)"/><path d="M88 44Q92 48 96 44" fill="none" stroke="#3b2a24" stroke-width="2" stroke-linecap="round"/><ellipse cx="99" cy="50" rx="3.5" ry="2.8" fill="#3b2a24"/><ellipse cx="82" cy="63" rx="9" ry="4.5" fill="#fff" stroke="#d9c7ae" stroke-width="1.5"/><text class="zz" x="92" y="28">Z</text><text class="zz" x="92" y="28">z</text><text class="zz" x="92" y="28">z</text>';
-
-  // x and direction helpers: every scene crosses the whole window
-  function lane() { var dir = Math.random() < .5 ? 1 : -1; return { dir: dir, x0: dir > 0 ? -140 : W() + 40, dx: dir * (W() + 180) }; }
-
-  var E = {};
-
-  E.ball = function () {
-    var L = lane(), gy = rnd(H() * .5, H() * .82), n = 9, kf = [];
-    var d = make('<div class="in"><svg width="44" height="44" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#d6e83b" stroke="#a9bd1e" stroke-width="2"/><path d="M6 10Q20 20 6 30M34 10Q20 20 34 30" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div>', { left: L.x0 + 'px', top: (gy - 44) + 'px' });
-    for (var k = 0; k < n; k++) {
-      var h = rnd(90, 180);
-      kf.push({ offset: k / n, transform: 'translateY(0)', easing: 'cubic-bezier(.215,.61,.355,1)' });
-      kf.push({ offset: (k + .5) / n, transform: 'translateY(' + (-h) + 'px)', easing: 'cubic-bezier(.55,.055,.675,.19)' });
-    }
-    kf.push({ offset: 1, transform: 'translateY(0)' });
-    go(d.firstChild, kf, DUR);
-    go(d.firstChild.firstChild, [{ transform: 'rotate(0)' }, { transform: 'rotate(' + (L.dir * (W() + 180) * 1.3) + 'deg)' }], DUR, { easing: 'linear' });
-    goRemove(d, [{ transform: 'translateX(0)' }, { transform: 'translateX(' + L.dx + 'px)' }], DUR, { easing: 'linear' });
-    return DUR;
-  };
-
-  E.butterfly = function () {
-    var L = lane(), y0 = rnd(H() * .2, H() * .65), n = 24, kf = [];
-    var d = make('<svg width="60" height="50" viewBox="0 0 60 50"><g class="flap"><g><ellipse cx="17" cy="17" rx="14" ry="16" transform="rotate(-25 17 17)" fill="#f7a8c8"/><ellipse cx="21" cy="35" rx="9" ry="10" fill="#b78cf0"/><ellipse cx="43" cy="17" rx="14" ry="16" transform="rotate(25 43 17)" fill="#f7a8c8"/><ellipse cx="39" cy="35" rx="9" ry="10" fill="#b78cf0"/></g></g><rect x="28" y="14" width="4" height="26" rx="2" fill="#5a3b2e"/><path d="M29 15Q24 6 20 5M31 15Q36 6 40 5" fill="none" stroke="#5a3b2e" stroke-width="1.5"/></svg>', { left: L.x0 + 'px', top: y0 + 'px' });
-    var ph = rnd(0, 6);
-    for (var i = 0; i <= n; i++) {
-      var t = i / n, y = Math.sin(t * Math.PI * 5 + ph) * 55 + Math.sin(t * Math.PI * 11 + ph) * 18;
-      kf.push({ offset: t, transform: 'translate(' + (L.dx * t) + 'px,' + y + 'px) rotate(' + (Math.cos(t * Math.PI * 5 + ph) * 14) + 'deg)', opacity: 1 });
-    }
-    goRemove(d, kf, DUR, { easing: 'linear' });
-    return DUR;
-  };
-
-  E.pawprints = function () {
-    var dir = Math.random() < .5 ? 1 : -1, step = 54, n = Math.ceil((W() + 60) / step), base = rnd(H() * .22, H() * .7), travel = 7200;
-    for (var i = 0; i < n; i++) {
-      var x = dir > 0 ? -20 + i * step : W() - i * step + 10, t = i / n;
-      var y = base + Math.sin(t * Math.PI * 3) * 26 + (i % 2 ? 12 : -12);
-      var d = make(PAW, { left: x + 'px', top: y + 'px', transform: 'rotate(' + (dir > 0 ? 90 : -90) + 'deg)' });
-      goRemove(d, [{ opacity: 0 }, { offset: .12, opacity: .85 }, { offset: .7, opacity: .85 }, { opacity: 0 }], 2800, { delay: t * travel });
-    }
-    return travel + 2800;
-  };
-
-  E.hearts = function () {
-    var dir = Math.random() < .5 ? 1 : -1, n = 26, base = rnd(H() * .55, H() * .85), cols = ['#ff6b81', '#ff8fa3', '#e63757', '#ff4d6d'], travel = 7400;
-    for (var i = 0; i < n; i++) {
-      var t = i / n, x = (dir > 0 ? t : 1 - t) * (W() - 40) + rnd(-18, 18), s = rnd(18, 36), rise = rnd(170, 300), dr = rnd(-35, 35);
-      var d = make(HEART(pick(cols), s), { left: x + 'px', top: base + 'px' });
-      goRemove(d, [{ opacity: 0, transform: 'translate(0,0) scale(.5)' }, { offset: .2, opacity: 1 }, { offset: .7, opacity: .9, transform: 'translate(' + dr + 'px,' + (-rise * .7) + 'px) scale(1)' }, { opacity: 0, transform: 'translate(' + (dr * 1.5) + 'px,' + (-rise) + 'px) scale(.9)' }], 2600, { delay: t * travel, easing: 'ease-out' });
-    }
-    return travel + 2600;
-  };
-
-  E.bone = function () {
-    var L = lane(), gy = rnd(H() * .55, H() * .82), n = 7, kf = [];
-    var d = make('<div class="in"><svg width="86" height="32" viewBox="0 0 80 30"><g fill="#fff" stroke="#c9b494" stroke-width="2"><circle cx="12" cy="8" r="8"/><circle cx="12" cy="22" r="8"/><circle cx="68" cy="8" r="8"/><circle cx="68" cy="22" r="8"/></g><rect x="10" y="8" width="60" height="14" fill="#fff"/><path d="M14 8H66M14 22H66" stroke="#c9b494" stroke-width="2"/></svg></div>', { left: L.x0 + 'px', top: (gy - 32) + 'px' });
-    for (var k = 0; k < n; k++) {
-      var h = rnd(60, 130);
-      kf.push({ offset: k / n, transform: 'translateY(0)', easing: 'cubic-bezier(.215,.61,.355,1)' });
-      kf.push({ offset: (k + .5) / n, transform: 'translateY(' + (-h) + 'px)', easing: 'cubic-bezier(.55,.055,.675,.19)' });
-    }
-    kf.push({ offset: 1, transform: 'translateY(0)' });
-    go(d.firstChild, kf, DUR);
-    var rk = []; for (var j = 0; j <= n; j++) rk.push({ offset: j / n, transform: 'rotate(' + (L.dir * j * 200) + 'deg)' });
-    go(d.firstChild.firstChild, rk, DUR, { easing: 'ease-in-out' });
-    goRemove(d, [{ transform: 'translateX(0)' }, { transform: 'translateX(' + L.dx + 'px)' }], DUR, { easing: 'linear' });
-    return DUR;
-  };
-
-  E.frisbee = function () {
-    var L = lane(), y0 = rnd(H() * .3, H() * .55), up = rnd(110, 200), dn = rnd(40, 120);
-    var d = make('<div class="in"><svg width="72" height="30" viewBox="0 0 70 30"><ellipse cx="35" cy="15" rx="32" ry="10" fill="#ef5b5b"/><ellipse cx="35" cy="13" rx="22" ry="6" fill="#f58a8a"/><ellipse cx="35" cy="15" rx="32" ry="10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></svg></div>', { left: L.x0 + 'px', top: y0 + 'px' });
-    go(d.firstChild, [{ transform: 'rotate(-14deg)' }, { transform: 'rotate(14deg)' }], 480, { direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
-    var kf = [], n = 12;
-    for (var i = 0; i <= n; i++) { var t = i / n, y = -up * Math.sin(Math.min(t * 1.25, 1) * Math.PI * .6) + (t > .5 ? dn * (t - .5) * 2 : 0); kf.push({ offset: t, transform: 'translate(' + (L.dx * t) + 'px,' + y + 'px)' }); }
-    goRemove(d, kf, DUR, { easing: 'linear' });
-    return DUR;
-  };
-
-  E.squirrel = function () {
-    var L = lane(), y = rnd(H() * .5, H() * .84);
-    var d = make('<div class="in"><svg width="92" height="62" viewBox="0 0 90 60" style="transform:scaleX(' + L.dir + ')"><path d="M22 42C-6 38-2 4 22 3 31 2 37 12 31 21 27 13 21 15 19 23 17 31 26 35 33 42Z" fill="#b9783a"/><ellipse cx="45" cy="40" rx="22" ry="13" fill="#c98a4b"/><ellipse cx="50" cy="44" rx="13" ry="7" fill="#f0d3a8"/><circle cx="72" cy="30" r="10" fill="#c98a4b"/><path d="M66 22L69 10 76 21Z" fill="#b9783a"/><circle cx="76" cy="28" r="2.2" fill="#3b2a24"/><circle cx="82" cy="32" r="2.2" fill="#3b2a24"/><ellipse cx="36" cy="53" rx="7" ry="3.5" fill="#b9783a"/><ellipse cx="58" cy="53" rx="7" ry="3.5" fill="#b9783a"/></svg></div>', { left: L.x0 + 'px', top: y + 'px' });
-    go(d.firstChild, [{ transform: 'translateY(0)' }, { transform: 'translateY(-16px)' }, { transform: 'translateY(0)' }], 420, { iterations: Infinity });
-    goRemove(d, [{ transform: 'translateX(0)' }, { transform: 'translateX(' + L.dx + 'px)' }], DUR, { easing: 'linear' });
-    return DUR;
-  };
-
-  E.cloudpup = function () {
-    var L = lane(), y0 = rnd(H() * .1, H() * .5), kf = [], n = 16;
-    var d = make('<svg width="190" height="110" viewBox="0 0 170 100" style="transform:scaleX(' + L.dir + ')"><g fill="#fff" stroke="#d3e0ee" stroke-width="2"><ellipse cx="85" cy="84" rx="74" ry="14"/><circle cx="44" cy="76" r="17"/><circle cx="82" cy="68" r="22"/><circle cx="120" cy="76" r="17"/></g><rect x="30" y="76" width="110" height="16" fill="#fff"/><g transform="translate(30 4) scale(.95)">' + SLEEPER + '</g></svg>', { left: L.x0 + 'px', top: y0 + 'px' });
-    for (var i = 0; i <= n; i++) { var t = i / n; kf.push({ offset: t, transform: 'translate(' + (L.dx * t) + 'px,' + (Math.sin(t * Math.PI * 4) * 16) + 'px)' }); }
-    goRemove(d, kf, DUR, { easing: 'linear' });
-    return DUR;
-  };
-
-  E.birds = function () {
-    var L = lane(), y0 = rnd(H() * .08, H() * .45), SVG = function (flip) { return '<svg width="76" height="44" viewBox="0 0 70 40" style="transform:scaleX(' + flip + ')"><path d="M16 22L2 14 6 24 2 32Z" fill="#4f9fd6"/><ellipse cx="32" cy="23" rx="18" ry="10" fill="#6fb7e9"/><ellipse cx="34" cy="27" rx="11" ry="5" fill="#d9eefb"/><circle cx="52" cy="17" r="8" fill="#6fb7e9"/><path d="M58 15L69 18 58 21Z" fill="#f5a623"/><circle cx="54" cy="15" r="1.8" fill="#3b2a24"/><g class="wing"><path d="M22 22Q30 -4 46 14Q36 18 22 22Z" fill="#4f9fd6"/></g></svg>'; };
-    [0, 1].forEach(function (b) {
-      var d = make('<div class="in">' + SVG(L.dir) + '</div>', { left: (L.x0 - L.dir * b * 70) + 'px', top: (y0 + b * 34) + 'px' });
-      var kf = [], n = 20;
-      for (var i = 0; i <= n; i++) { var t = i / n; kf.push({ offset: t, transform: 'translate(' + (L.dx * t) + 'px,' + (Math.sin(t * Math.PI * 4 + b * .6) * 42) + 'px)' }); }
-      goRemove(d, kf, DUR, { easing: 'linear' });
-    });
-    return DUR;
-  };
-
-  E.shootingstar = function () {
-    var L = lane(), y0 = rnd(H() * .2, H() * .5), m = 30, travel = 8000, sag = rnd(60, 160);
-    function pos(t) { return { x: L.x0 + 40 + L.dx * t * .98, y: y0 + sag * Math.sin(t * Math.PI) - 20 * t }; }
-    var head = make(STAR(40), { left: '0px', top: '0px' }), kf = [];
-    for (var i = 0; i <= 16; i++) { var t = i / 16, p = pos(t); kf.push({ offset: t, transform: 'translate(' + p.x + 'px,' + p.y + 'px) rotate(' + (t * 720) + 'deg)', opacity: (t > .96 ? 0 : 1) }); }
-    goRemove(head, kf, travel, { easing: 'linear' });
-    for (var j = 0; j < m; j++) {
-      var tj = j / m, pj = pos(tj), s = rnd(10, 24), d = make(STAR(s), { left: (pj.x + rnd(-30, 30)) + 'px', top: (pj.y + rnd(-26, 26)) + 'px' });
-      goRemove(d, [{ opacity: 0, transform: 'scale(0) rotate(0)' }, { offset: .4, opacity: 1, transform: 'scale(1) rotate(60deg)' }, { opacity: 0, transform: 'scale(0) rotate(130deg)' }], 1800, { delay: tj * travel });
-    }
-    return travel + 1800;
-  };
-
-  E.peekaboo = function () {
-    var yard = document.querySelector('.yard'), grass = document.querySelector('.grass');
-    if (!yard || !grass) return 0;
-    var dir = Math.random() < .5 ? 1 : -1, x0 = dir > 0 ? -60 : W() - 40, dx = dir * (W() - 20);
-    var d = make('<div class="in">' + PUP_HEAD + '</div>', { left: '0px', bottom: '30px', top: 'auto', position: 'absolute' }, yard);
-    yard.insertBefore(d, yard.querySelector('.runner'));
-    var kf = [], n = 5, up = 'translateY(0)', down = 'translateY(78px)';
-    for (var k = 0; k < n; k++) {
-      var a = k / n, w = 1 / n;
-      kf.push({ offset: a, transform: down, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
-      kf.push({ offset: a + w * .22, transform: up });
-      kf.push({ offset: a + w * .6, transform: up, easing: 'ease-in' });
-      kf.push({ offset: a + w * .82, transform: down });
-    }
-    kf.push({ offset: 1, transform: down });
-    go(d.firstChild, kf, DUR);
-    goRemove(d, [{ transform: 'translateX(' + x0 + 'px)' }, { transform: 'translateX(' + (x0 + dx) + 'px)' }], DUR, { easing: 'linear' });
-    return DUR;
-  };
-
-  E.woof = function () {
-    var words = ['Woof!', 'Arf!', 'Ruff!', 'Boop!', 'Yip!', 'Bark!', 'Wag wag!'].sort(function () { return Math.random() - .5; }), n = 6, dir = Math.random() < .5 ? 1 : -1, travel = 7400;
-    for (var i = 0; i < n; i++) {
-      var t = i / (n - 1), x = (dir > 0 ? t : 1 - t) * (W() - 170) + 20, y = rnd(H() * .08, H() * .65);
-      var d = document.createElement('div'); d.className = 'bubble'; d.textContent = words[i]; d.style.left = x + 'px'; d.style.top = y + 'px'; layer.appendChild(d);
-      goRemove(d, [{ offset: 0, opacity: 0, transform: 'scale(0) rotate(-8deg)', easing: 'cubic-bezier(.2,1.6,.4,1)' }, { offset: .12, opacity: 1, transform: 'scale(1) rotate(-4deg)' }, { offset: .22, transform: 'scale(1) rotate(4deg)' }, { offset: .32, transform: 'scale(1) rotate(-3deg)' }, { offset: .42, transform: 'scale(1) rotate(2deg)' }, { offset: .8, opacity: 1, transform: 'scale(1) rotate(0)' }, { offset: 1, opacity: 0, transform: 'scale(.9) translateY(-14px)' }], 2600, { delay: t * travel });
-    }
-    return travel + 2600;
-  };
-
-  var names = Object.keys(E), bag = [], last = null;
-  function next() {
-    if (!bag.length) { bag = names.slice().sort(function () { return Math.random() - .5; }); if (bag[bag.length - 1] === last) bag.reverse(); }
-    last = bag.pop(); return last;
-  }
-  function spawn(n) { return E[n || next()](); }
-  function tick() {
-    if (document.hidden) { setTimeout(tick, 2000); return; }
-    var ms = spawn() || 0;
-    setTimeout(tick, ms + GAP + rnd(-1000, 1000));
-  }
-  window.__fun = { names: names, spawn: spawn };
-  if (!still) setTimeout(tick, 3000);
-})();
-</script>
+  <div class="run-lane" aria-hidden="false"><svg class="runner" viewBox="0 0 130 90" role="img" aria-label="A cartoon Brittany spaniel running">
+  <g class="body-bob">
+    <g class="tail"><path d="M14 38 Q2 30 6 18 Q14 26 22 34Z" fill="#e8923c"/></g>
+    <ellipse cx="62" cy="42" rx="38" ry="19" fill="#fff"/>
+    <path d="M40 30 Q58 20 84 30 Q70 40 44 40Z" fill="#e8923c"/>
+    <g class="leg a"><rect x="38" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
+    <g class="leg b"><rect x="52" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
+    <g class="leg b"><rect x="78" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
+    <g class="leg a"><rect x="92" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
+    <circle cx="106" cy="30" r="15" fill="#fff"/>
+    <path d="M96 20 Q108 12 118 22 L112 30 Q104 26 96 30Z" fill="#e8923c"/>
+    <path d="M92 26 Q84 40 92 52 Q100 46 100 34Z" fill="#c9722a"/>
+    <ellipse cx="121" cy="34" rx="5" ry="4" fill="#2b2a33"/>
+    <circle cx="111" cy="28" r="2.2" fill="#2b2a33"/>
+    <path d="M114 40 Q120 46 122 40" stroke="#e8604c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg></div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <h2>Therapy dog teams who love to visit</h2>
+    <p class="lead">We are a chapter of Bright and Beautiful Therapy Dogs. Our volunteer handlers and their dogs visit hospitals, schools, libraries, nursing homes and community events.</p>
+  </div>
+</section>
+<section class="block alt">
+  <div class="wrap">
+    <h2>Recent moments</h2>
+    <div class="strip" id="strip" aria-label="Recent photos"></div>
+    <p style="margin-top:14px"><a href="gallery.html">See the full gallery &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer class="site" id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

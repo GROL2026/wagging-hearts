@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Wagging Hearts Club</title>
+<meta name="description" content="Ask about a visit or joining Wagging Hearts Club.">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body data-page="contact">
+<header class="site" id="site-header"></header>
+<main>
+<section class="block">
+  <div class="wrap">
+    <h1>Contact Us</h1>
+    <p class="lead">Want a visit at your facility or event, or interested in joining? Send us a note.</p>
+    <form class="stack" id="contact-form">
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Your email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Message <textarea name="message" required></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send message</button>
+      <div id="contact-out" role="status"></div>
+    </form>
+    <p id="contact-fallback" class="lead" style="margin-top:18px"></p>
+  </div>
+</section>
+</main>
+<footer class="site" id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

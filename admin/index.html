@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Wagging Hearts Club</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Wagging Hearts <span>Club</span></a><span>Admin</span></div></header>
+<main class="wrap">
+
+  <section id="login" class="panel" style="max-width:420px;margin:30px auto" hidden>
+    <h2>Admin sign in</h2>
+    <form class="stack" id="login-form">
+      <label>Email <input name="email" type="email" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Sign in</button>
+      <div id="login-out" role="status"></div>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="admin-bar">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-teams" aria-selected="true">Teams</button>
+        <button type="button" role="tab" id="tab-photos" aria-selected="false">Photos</button>
+      </div>
+      <button class="btn ghost small" id="signout" type="button">Sign out</button>
+    </div>
+    <div id="out" role="status"></div>
+
+    <div id="pane-teams">
+      <div class="panel">
+        <h2 id="team-form-title">Add a team</h2>
+        <form class="stack" id="team-form">
+          <input type="hidden" name="id">
+          <label>Dog's name <input name="dog_name" required></label>
+          <label>Handler's name <input name="handler_name" required></label>
+          <label>Breed <input name="breed"></label>
+          <label>About this team <textarea name="bio"></textarea></label>
+          <label>Photo (optional) <input name="photo" type="file" accept="image/*"></label>
+          <label>Display order (lower shows first) <input name="sort_order" type="number" value="0"></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" type="submit" id="team-save">Save team</button>
+            <button class="btn ghost" type="button" id="team-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+      <h2>Current teams</h2>
+      <div id="team-list"></div>
+    </div>
+
+    <div id="pane-photos" hidden>
+      <div class="panel">
+        <h2>Upload photos</h2>
+        <form class="stack" id="photo-form">
+          <label>Choose one or more photos <input name="files" type="file" accept="image/*" multiple required></label>
+          <label>Caption (optional, applies to all chosen) <input name="caption"></label>
+          <button class="btn" type="submit">Upload</button>
+          <progress id="prog" value="0" max="1" hidden></progress>
+        </form>
+      </div>
+      <h2>All photos</h2>
+      <div class="pgrid" id="photo-list"></div>
+    </div>
+  </section>
+</main>
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
