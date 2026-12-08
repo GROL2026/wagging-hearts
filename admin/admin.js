@@ -219,6 +219,8 @@
       if (r.error) {
         var st = r.error.context && r.error.context.status;
         if (st === 401 || st === 403) throw new Error("auth");
+        var ctx = r.error.context;
+        if (ctx && ctx.text) return ctx.text().then(function (t) { throw new Error((st || "") + " " + String(t).slice(0, 160)); });
         throw new Error(r.error.message || "relay error");
       }
       return r.data;
