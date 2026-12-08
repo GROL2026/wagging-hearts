@@ -215,12 +215,14 @@
     });
   }
   function gc(path) {
-    return fetch(GC_HOST + "/api/v0/" + path, { headers: { Authorization: "Bearer " + statsToken, Accept: "application/json" } })
-      .then(function (r) {
-        if (r.status === 401 || r.status === 403) throw new Error("auth");
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      });
+    return sb.functions.invoke("gc-stats", { body: { path: path } }).then(function (r) {
+      if (r.error) {
+        var st = r.error.context && r.error.context.status;
+        if (st === 401 || st === 403) throw new Error("auth");
+        throw new Error(r.error.message || "relay error");
+      }
+      return r.data;
+    });
   }
   function pause(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
   function setStatsMsg(text, isErr) {
