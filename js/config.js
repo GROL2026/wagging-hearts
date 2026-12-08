@@ -3,7 +3,7 @@
 window.WH = {
   SUPABASE_URL: "https://hyyvemygorykbizfmpis.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_Pjglb-5q82LqlwQn6J3HkQ_jHq-jvNT",
-  GOATCOUNTER_CODE: "",    // e.g. "wagginghearts" for https://wagginghearts.goatcounter.com
+  GOATCOUNTER_CODE: "wagginghearts",
   WEB3FORMS_KEY: "",       // optional: free access key from web3forms.com (contact form)
   CONTACT_EMAIL: ""        // shown as a fallback mailto link, e.g. info@fairclouds.com
 };
