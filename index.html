@@ -6,14 +6,58 @@
 <title>Wagging Hearts Club</title>
 <meta name="description" content="Wagging Hearts Club: therapy dog teams. Bringing smiles, one wag at a time.">
 <style>
-  :root { color-scheme: light; }
-  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #2b2b2b; background: #fdf8f2; line-height: 1.6; }
-  main { max-width: 640px; margin: 0 auto; padding: 72px 24px; text-align: center; }
-  .heart { font-size: 56px; }
-  h1 { font-size: 40px; margin: 12px 0 8px; color: #8a3b2a; }
-  .tag { font-size: 22px; font-style: italic; margin: 0 0 32px; }
-  p { font-size: 18px; }
-  .soon { display: inline-block; margin-top: 24px; padding: 8px 18px; border: 1px solid #c9b8a4; border-radius: 999px; font-size: 15px; color: #6b5a48; }
+  :root { color-scheme: light; --orange: #e0782b; --orange-dark: #c4601a; --cream: #fffaf2; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: flex; flex-direction: column; min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif; color: #2b2b2b;
+    background: linear-gradient(#fdf1e2 0%, #fffaf2 55%, #e9f3d9 100%);
+    line-height: 1.6; overflow-x: hidden;
+  }
+  main { flex: 1 0 auto; max-width: 640px; width: 100%; margin: 0 auto; padding: 56px 24px 8px; text-align: center; }
+  .heart { font-size: 48px; }
+  h1 { font-size: 40px; margin: 8px 0 6px; color: #8a3b2a; }
+  .tag { font-size: 22px; font-style: italic; margin: 0 0 26px; }
+  p { font-size: 18px; margin: 0 0 14px; }
+  .soon { display: inline-block; margin-top: 10px; padding: 8px 18px; border: 1px solid #c9b8a4; border-radius: 999px; font-size: 15px; color: #6b5a48; background: #fffdf8; }
+
+  /* The yard: grass strip with the dog running across it */
+  .yard { position: relative; flex: 0 0 auto; height: 190px; overflow: hidden; }
+  .grass { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #8fc468; border-top: 4px solid #79b252; }
+  .grass::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px;
+    background: radial-gradient(circle at 8px 14px, #79b252 8px, transparent 9px) 0 0 / 22px 14px repeat-x; }
+  .runner { position: absolute; bottom: 20px; left: 0; width: 230px; height: 150px; animation: run 9s linear infinite; will-change: transform; }
+  @keyframes run { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 40px)); } }
+  .bounce { animation: bounce .36s ease-in-out infinite; transform-origin: 110px 130px; filter: drop-shadow(0 0 1.2px rgba(110,80,40,.75)) drop-shadow(0 0 .6px rgba(110,80,40,.6)); }
+  @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+
+  .leg { transform-box: fill-box; transform-origin: 50% 8%; }
+  .legA { animation: swingA .36s ease-in-out infinite; }
+  .legB { animation: swingB .36s ease-in-out infinite; }
+  @keyframes swingA { 0%,100% { transform: rotate(38deg); } 50% { transform: rotate(-38deg); } }
+  @keyframes swingB { 0%,100% { transform: rotate(-38deg); } 50% { transform: rotate(38deg); } }
+  .ear { transform-box: fill-box; transform-origin: 80% 5%; animation: flap .36s ease-in-out infinite; }
+  @keyframes flap { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-12deg); } }
+  .tail { transform-box: fill-box; transform-origin: 90% 80%; animation: wag .14s ease-in-out infinite alternate; }
+  @keyframes wag { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+  .tongue { transform-box: fill-box; transform-origin: 50% 0%; animation: pant .36s ease-in-out infinite; }
+  @keyframes pant { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.25); } }
+  .shadow { animation: shadow .36s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes shadow { 0%,100% { transform: scaleX(1); opacity: .28; } 50% { transform: scaleX(.8); opacity: .18; } }
+
+  .pop { position: absolute; font-size: 22px; opacity: 0; animation: pop 1.6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(0); } 5% { opacity: .9; } 22% { opacity: 0; transform: translateY(-46px); } 100% { opacity: 0; } }
+
+  footer { flex: 0 0 auto; text-align: center; font-size: 13px; color: #5a6b48; background: #8fc468; padding: 6px 12px 12px; margin-top: -2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .runner { animation: none; left: calc(50% - 115px); }
+    .bounce, .leg, .ear, .tail, .tongue, .shadow, .pop { animation: none; }
+    .legA { transform: rotate(14deg); } .legB { transform: rotate(-14deg); }
+    .pop { display: none; }
+  }
+  @media (max-width: 480px) { h1 { font-size: 32px; } .tag { font-size: 19px; } }
 </style>
 </head>
 <body>
@@ -25,5 +69,55 @@
   <p>Our full website is on the way.</p>
   <span class="soon">Coming soon</span>
 </main>
+
+<div class="yard" role="img" aria-label="A cartoon orange and white Brittany spaniel running happily across the grass">
+  <div class="runner">
+    <svg viewBox="0 0 230 150" width="230" height="150" aria-hidden="true">
+      <ellipse class="shadow" cx="112" cy="140" rx="62" ry="6" fill="#2f4a1f"/>
+      <g class="bounce">
+        <!-- far legs (darker, behind the body) -->
+        <g class="leg legB"><rect x="150" y="82" width="13" height="46" rx="6.5" fill="#f1e3cf"/><ellipse cx="158" cy="129" rx="10" ry="6" fill="#fff"/></g>
+        <g class="leg legA"><rect x="64" y="82" width="13" height="46" rx="6.5" fill="#f1e3cf"/><ellipse cx="72" cy="129" rx="10" ry="6" fill="#fff"/></g>
+
+        <!-- tail: a short Brittany stub -->
+        <g class="tail"><path d="M44 66 Q30 52 34 40 Q42 44 52 58 Z" fill="#e0782b"/><circle cx="34" cy="41" r="4" fill="#fff"/></g>
+
+        <!-- body -->
+        <ellipse cx="102" cy="76" rx="62" ry="31" fill="#ffffff"/>
+        <path d="M50 70 Q66 40 104 44 Q140 46 150 70 Q118 58 92 62 Q66 64 50 70 Z" fill="#e0782b"/>
+        <!-- roan flecks -->
+        <g fill="#e0782b"><circle cx="86" cy="86" r="2.4"/><circle cx="100" cy="90" r="2"/><circle cx="116" cy="84" r="2.4"/><circle cx="126" cy="92" r="2"/><circle cx="74" cy="80" r="2"/><circle cx="108" cy="98" r="1.8"/><circle cx="136" cy="80" r="1.8"/></g>
+
+        <!-- near legs -->
+        <g class="leg legA"><rect x="134" y="84" width="14" height="46" rx="7" fill="#ffffff"/><ellipse cx="141" cy="131" rx="11" ry="6.5" fill="#ffffff"/><circle cx="138" cy="122" r="2" fill="#e0782b"/></g>
+        <g class="leg legB"><rect x="78" y="84" width="14" height="46" rx="7" fill="#ffffff"/><ellipse cx="85" cy="131" rx="11" ry="6.5" fill="#ffffff"/><circle cx="82" cy="122" r="2" fill="#e0782b"/></g>
+
+        <!-- neck + head -->
+        <path d="M130 60 Q150 36 166 38 L172 78 Q150 82 132 78 Z" fill="#ffffff"/>
+        <ellipse cx="168" cy="52" rx="26" ry="23" fill="#ffffff"/>
+        <!-- orange patch over the eye -->
+        <path d="M150 38 Q160 26 176 32 Q172 46 160 48 Q150 50 150 38 Z" fill="#e0782b"/>
+        <!-- muzzle -->
+        <ellipse cx="192" cy="62" rx="19" ry="13" fill="#ffffff"/>
+        <ellipse cx="206" cy="57" rx="6.5" ry="5" fill="#3b2a24"/>
+        <ellipse cx="204.5" cy="55.5" rx="2" ry="1.2" fill="#ffffff" opacity=".7"/>
+        <path d="M200 66 Q194 74 186 70" fill="none" stroke="#3b2a24" stroke-width="2" stroke-linecap="round"/>
+        <!-- tongue -->
+        <g class="tongue"><path d="M192 70 Q190 86 184 84 Q180 76 186 70 Z" fill="#ff7a8a"/><path d="M187 72 L186 80" stroke="#e85a6e" stroke-width="1.4" stroke-linecap="round"/></g>
+        <!-- eye -->
+        <ellipse cx="180" cy="46" rx="6" ry="6.6" fill="#3b2a24"/>
+        <circle cx="182" cy="43.6" r="2.3" fill="#ffffff"/><circle cx="178.4" cy="48.6" r="1" fill="#ffffff"/>
+        <!-- cheek blush -->
+        <ellipse cx="176" cy="62" rx="5" ry="3" fill="#ff9aa8" opacity=".45"/>
+        <!-- big floppy ear -->
+        <g class="ear"><path d="M150 30 Q132 34 134 62 Q136 82 150 86 Q164 76 164 54 Q164 34 150 30 Z" fill="#e0782b"/><path d="M148 38 Q140 48 142 66" fill="none" stroke="#c4601a" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>
+      </g>
+    </svg>
+    <span class="pop" style="left:60px; bottom:92px; animation-delay:.2s">&#10084;&#65039;</span>
+    <span class="pop" style="left:30px; bottom:104px; animation-delay:.9s">&#10084;&#65039;</span>
+  </div>
+  <div class="grass"></div>
+</div>
+<footer>Bringing smiles, one wag at a time.</footer>
 </body>
 </html>
