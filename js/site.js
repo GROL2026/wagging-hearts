@@ -3,6 +3,7 @@
   var cfg = window.WH || {};
   var configured = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
   var page = document.body.getAttribute("data-page") || "";
+  var EMAIL = "wagginghearts@fairclouds.com";
 
   // ---------- helpers ----------
   function el(tag, attrs, kids) {
@@ -39,6 +40,7 @@
   if (ftr) {
     ftr.appendChild(el("div", { "class": "wrap" }, [
       el("div", { text: "Wagging Hearts Club • A Bright and Beautiful Therapy Dogs chapter" }),
+      el("div", {}, [document.createTextNode("Contact us: "), el("a", { href: "mailto:" + EMAIL, text: EMAIL, style: "color:inherit;text-decoration:underline" })]),
       el("div", { text: "Bringing smiles, one wag at a time." })
     ]));
   }
