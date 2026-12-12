@@ -11,6 +11,11 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
     return n;
   }
+  function pct(v, def) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) n = def;
+    return Math.min(100, Math.max(0, n));
+  }
 
   // ---- rotating photo hero: photos ticked "Show on home page" in admin; newest 8 if none are ticked ----
   S.loadPhotos().then(function (res) {
@@ -22,9 +27,7 @@
       var im = document.createElement("img");
       im.src = S.photoUrl(p.path);
       im.alt = "";
-      var pos = parseInt(p.hero_pos, 10);
-      if (isNaN(pos)) pos = 15;
-      im.style.objectPosition = "50% " + Math.min(100, Math.max(0, pos)) + "%"; // framing set per photo in admin
+      im.style.objectPosition = pct(p.hero_x, 50) + "% " + pct(p.hero_pos, 15) + "%"; // framing set per photo in admin
       if (i === 0) im.className = "on";
       box.appendChild(im);
       return im;

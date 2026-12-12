@@ -214,7 +214,7 @@
       if (r.error) return say("Could not load photos: " + r.error.message, false);
       var list = $("photo-list"); list.textContent = "";
       if (!$("photo-hint")) {
-        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). Then use the slider to choose which part of the photo shows. If none are ticked, the newest photos are used." }), list);
+        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). Then use the sliders to choose which part of the photo shows. If none are ticked, the newest photos are used." }), list);
       }
       if (!r.data.length) list.appendChild(el("p", { "class": "empty", text: "No photos yet." }));
       r.data.forEach(function (p) {
@@ -228,19 +228,24 @@
         });
 
         // banner framing (only shown when the photo is ticked for the home page)
-        var pos = num(p.hero_pos, 15, 0, 100);
-        var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;object-fit:cover;object-position:50% " + pos + "%" });
+        var posY = num(p.hero_pos, 15, 0, 100);
+        var posX = num(p.hero_x, 50, 0, 100);
+        var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;object-fit:cover;object-position:" + posX + "% " + posY + "%" });
         var prev = el("div", { style: "width:100%;aspect-ratio:16/5;overflow:hidden;border-radius:8px;background:#ddd;margin:4px 0" }, [pimg]);
-        var sl = el("input", { type: "range", min: "0", max: "100", value: String(pos), "aria-label": "Banner framing, top to bottom" });
-        sl.addEventListener("input", function () { pimg.style.objectPosition = "50% " + sl.value + "%"; });
-        sl.addEventListener("change", function () {
-          sb.from("photos").update({ hero_pos: num(sl.value, 15, 0, 100) }).eq("id", p.id).then(function (x) {
+        var slY = el("input", { type: "range", min: "0", max: "100", value: String(posY), "aria-label": "Banner framing, top to bottom" });
+        var slX = el("input", { type: "range", min: "0", max: "100", value: String(posX), "aria-label": "Banner framing, left to right" });
+        function paint() { pimg.style.objectPosition = slX.value + "% " + slY.value + "%"; }
+        function save() {
+          sb.from("photos").update({ hero_pos: num(slY.value, 15, 0, 100), hero_x: num(slX.value, 50, 0, 100) }).eq("id", p.id).then(function (x) {
             if (x.error) return say("Could not save framing: " + x.error.message, false);
             say("Banner framing saved.", true);
           });
-        });
+        }
+        slY.addEventListener("input", paint); slX.addEventListener("input", paint);
+        slY.addEventListener("change", save); slX.addEventListener("change", save);
         var frame = el("div", { style: "margin:6px 0" }, [
-          el("span", { "class": "hint", text: "Banner preview. Slide to choose top ↔ bottom." }), prev, sl
+          el("span", { "class": "hint", text: "Banner preview. Up / down:" }), prev, slY,
+          el("span", { "class": "hint", text: "Left / right:", style: "display:block;margin-top:4px" }), slX
         ]);
         frame.hidden = !p.show_home;
 
