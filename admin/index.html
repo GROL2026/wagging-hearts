@@ -23,6 +23,7 @@
 .pos-preview{width:180px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--sand);box-shadow:var(--shadow)}
 .pos-preview img{width:100%;height:100%;object-fit:cover}
 .hint{font-weight:400;color:var(--muted);font-size:.9rem}
+#pos-wrap{display:grid;gap:12px}
 </style>
 </head>
 <body>
@@ -61,10 +62,18 @@
           <label>About this team <textarea name="bio"></textarea></label>
           <label>Photo (optional) <input name="photo" type="file" accept="image/*"></label>
           <div id="pos-wrap" hidden>
-            <label>Photo position <span class="hint">Slide until everyone's face shows in the preview (left = top of photo, right = bottom).</span>
+            <div class="hint">Adjust how the photo is framed on the team card. The preview shows exactly what visitors will see.</div>
+            <label>Zoom <span class="hint">(left = whole photo, right = closer)</span>
+              <input name="photo_zoom" id="photo-zoom" type="range" min="100" max="300" value="100">
+            </label>
+            <label>Left / right <span class="hint">(slide the photo sideways)</span>
+              <input name="photo_x" id="photo-x" type="range" min="0" max="100" value="50">
+            </label>
+            <label>Up / down <span class="hint">(left = top of photo, right = bottom)</span>
               <input name="photo_pos" id="photo-pos" type="range" min="0" max="100" value="20">
             </label>
             <div class="pos-preview" id="pos-preview"><img alt="Preview of the team card photo"></div>
+            <div><button class="btn ghost small" type="button" id="pos-reset">Reset framing</button></div>
           </div>
           <label>Display order (lower shows first) <input name="sort_order" type="number" value="0"></label>
           <div style="display:flex;gap:8px;flex-wrap:wrap">

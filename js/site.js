@@ -16,6 +16,11 @@
     return n;
   }
   function $(id) { return document.getElementById(id); }
+  function num(v, def, lo, hi) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) n = def;
+    return Math.min(hi, Math.max(lo, n));
+  }
 
   // ---------- header / footer ----------
   // [href, label, page id, optional submenu of [href, label, page id]]
@@ -111,10 +116,11 @@
   function teamCard(t) {
     var ph = el("div", { "class": "ph" });
     if (t.photo_path) {
-      var pos = parseInt(t.photo_pos, 10);
-      if (isNaN(pos)) pos = 20;
-      pos = Math.min(100, Math.max(0, pos));
-      ph.appendChild(el("img", { src: photoUrl(t.photo_path), alt: t.dog_name + (t.handler_name ? ", handled by " + t.handler_name : ""), loading: "lazy", style: "object-position:50% " + pos + "%" }));
+      var x = num(t.photo_x, 50, 0, 100);
+      var y = num(t.photo_pos, 20, 0, 100);
+      var z = num(t.photo_zoom, 100, 100, 300);
+      var st = "object-position:" + x + "% " + y + "%;transform-origin:" + x + "% " + y + "%;transform:scale(" + (z / 100) + ")";
+      ph.appendChild(el("img", { src: photoUrl(t.photo_path), alt: t.dog_name + (t.handler_name ? ", handled by " + t.handler_name : ""), loading: "lazy", style: st }));
     } else ph.textContent = "🐕";
     var sub = [t.breed, t.handler_name ? "Handler: " + t.handler_name : ""].filter(Boolean).join(" • ");
     var body = el("div", { "class": "body" }, [
