@@ -22,6 +22,7 @@
       var im = document.createElement("img");
       im.src = S.photoUrl(p.path);
       im.alt = "";
+      im.style.objectPosition = "50% 15%"; // keep faces (usually in the upper part) in view
       if (i === 0) im.className = "on";
       box.appendChild(im);
       return im;
