@@ -4,23 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forever in Our Hearts | Wagging Hearts Club</title>
-<meta name="description" content="A tribute to the therapy dogs who touched lives and are no longer with us.">
+<meta name="description" content="A tribute to the therapy dogs who touched so many lives and are no longer with us.">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/nav.css">
+<style>
+.memorials{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));align-items:start;margin-top:28px}
+.mem{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border-top:5px solid var(--teal)}
+.mem img{display:block;width:100%;height:auto}
+.mem .body{padding:18px 22px 24px;text-align:center}
+.mem h3{font-size:1.6rem;margin:0 0 .1em}
+.mem .years{color:var(--coral);font-weight:700;letter-spacing:.06em;margin:0 0 .3em}
+.mem .handler{color:var(--muted);font-size:.95rem;margin:0 0 .8em}
+.mem .tribute{margin:0;text-align:left;white-space:pre-line}
+</style>
 </head>
 <body data-page="in-memory">
 <header class="site" id="site-header"></header>
 <main>
 <section class="block">
   <div class="wrap">
+    <span class="eyebrow">In loving memory</span>
     <h1>Forever in Our Hearts</h1>
-    <p class="lead">A tribute to the therapy dogs who touched so many lives and are no longer with us.</p>
-    <p class="notice">Coming soon: remembrances of the dogs we have loved and lost.</p>
+    <p class="lead">We remember the therapy dogs who touched so many lives. Thank you for every wag, every calm moment and every smile.</p>
+    <div id="memorials" class="memorials"><p class="empty">Loading&hellip;</p></div>
   </div>
 </section>
 </main>
 <footer class="site" id="site-footer"></footer>
 <script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
 <script src="js/site.js"></script>
+<script src="js/memorial.js"></script>
 </body>
 </html>

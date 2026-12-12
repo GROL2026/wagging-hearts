@@ -30,7 +30,10 @@
       ["about.html", "Our Story", "about"],
       ["gallery.html", "Photo Gallery", "gallery"]
     ]],
-    ["teams.html", "Our Teams", "teams"],
+    ["teams.html", "Our Teams", "teams", [
+      ["teams.html", "Meet the Teams", "teams"],
+      ["in-memory.html", "Forever in Our Hearts", "in-memory"]
+    ]],
     ["visits.html", "Paw Prints", "visits"],
     ["join.html", "Join the Pack", "join"],
     ["contact.html", "Contact Us", "contact"]
@@ -117,6 +120,11 @@
     if (limit) q = q.limit(limit);
     return q.then(function (r) { if (r.error) throw r.error; return { rows: r.data, sample: false }; });
   }
+  function loadMemorials() {
+    if (!client()) return Promise.resolve({ rows: [], sample: true });
+    return client().from("memorials").select("*").order("sort_order").order("dog_name")
+      .then(function (r) { if (r.error) throw r.error; return { rows: r.data, sample: false }; });
+  }
 
   // ---------- teams ----------
   function teamCard(t) {
@@ -191,6 +199,6 @@
     }).catch(function () { stripEl.closest("section").hidden = true; });
   }
 
-  // shared with page scripts (home.js, visits.js)
-  window.WHSite = { loadTeams: loadTeams, loadPhotos: loadPhotos, loadVisits: loadVisits, photoUrl: photoUrl, teamCard: teamCard };
+  // shared with page scripts (home.js, visits.js, memorial.js)
+  window.WHSite = { loadTeams: loadTeams, loadPhotos: loadPhotos, loadVisits: loadVisits, loadMemorials: loadMemorials, photoUrl: photoUrl, teamCard: teamCard };
 })();
