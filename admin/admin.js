@@ -93,15 +93,25 @@
   var teams = [];
   var form = $("team-form");
 
-  // photo position preview
+  // photo framing preview (same CSS the public team cards use)
   var previewUrl = null, previewIsObject = false, existingUrl = null;
+  function num(v, def, lo, hi) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) n = def;
+    return Math.min(hi, Math.max(lo, n));
+  }
   function renderPreview() {
     var wrap = $("pos-wrap");
     if (!previewUrl) { wrap.hidden = true; return; }
     wrap.hidden = false;
     var img = $("pos-preview").querySelector("img");
     if (img.getAttribute("src") !== previewUrl) img.src = previewUrl;
-    img.style.objectPosition = "50% " + form.photo_pos.value + "%";
+    var x = num(form.photo_x.value, 50, 0, 100);
+    var y = num(form.photo_pos.value, 20, 0, 100);
+    var z = num(form.photo_zoom.value, 100, 100, 300);
+    img.style.objectPosition = x + "% " + y + "%";
+    img.style.transformOrigin = x + "% " + y + "%";
+    img.style.transform = "scale(" + (z / 100) + ")";
   }
   function setPreview(url, isObject) {
     if (previewIsObject && previewUrl) URL.revokeObjectURL(previewUrl);
@@ -114,6 +124,12 @@
     else setPreview(existingUrl, false);
   });
   form.photo_pos.addEventListener("input", renderPreview);
+  form.photo_x.addEventListener("input", renderPreview);
+  form.photo_zoom.addEventListener("input", renderPreview);
+  $("pos-reset").addEventListener("click", function () {
+    form.photo_zoom.value = 100; form.photo_x.value = 50; form.photo_pos.value = 20;
+    renderPreview();
+  });
 
   function resetTeamForm() {
     form.reset(); form.id.value = "";
@@ -147,7 +163,9 @@
     form.id.value = t.id; form.dog_name.value = t.dog_name; form.handler_name.value = t.handler_name;
     form.breed.value = t.breed || ""; form.bio.value = t.bio || ""; form.sort_order.value = t.sort_order || 0;
     form.photo.value = "";
-    form.photo_pos.value = (t.photo_pos === null || t.photo_pos === undefined) ? 20 : t.photo_pos;
+    form.photo_pos.value = num(t.photo_pos, 20, 0, 100);
+    form.photo_x.value = num(t.photo_x, 50, 0, 100);
+    form.photo_zoom.value = num(t.photo_zoom, 100, 100, 300);
     existingUrl = t.photo_path ? pubUrl(t.photo_path) : null;
     setPreview(existingUrl, false);
     $("team-form-title").textContent = "Edit " + t.dog_name + " (choose a new photo only to replace it)";
@@ -166,13 +184,13 @@
     var btn = $("team-save"); btn.disabled = true;
     var id = form.id.value;
     var existing = teams.filter(function (t) { return t.id === id; })[0];
-    var pos = parseInt(form.photo_pos.value, 10);
-    if (isNaN(pos)) pos = 20;
     var row = {
       dog_name: form.dog_name.value.trim(), handler_name: form.handler_name.value.trim(),
       breed: form.breed.value.trim(), bio: form.bio.value.trim(),
       sort_order: parseInt(form.sort_order.value, 10) || 0,
-      photo_pos: Math.min(100, Math.max(0, pos))
+      photo_pos: num(form.photo_pos.value, 20, 0, 100),
+      photo_x: num(form.photo_x.value, 50, 0, 100),
+      photo_zoom: num(form.photo_zoom.value, 100, 100, 300)
     };
     var file = form.photo.files[0];
     var newPath = null;
