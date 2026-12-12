@@ -20,6 +20,9 @@
 .toplist li b{position:relative;z-index:1;font-weight:600}
 .daybars{display:flex;align-items:flex-end;gap:2px;height:120px}
 .daybars div{flex:1;background:var(--teal);border-radius:3px 3px 0 0;min-height:2px}
+.pos-preview{width:180px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--sand);box-shadow:var(--shadow)}
+.pos-preview img{width:100%;height:100%;object-fit:cover}
+.hint{font-weight:400;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -57,6 +60,12 @@
           <label>Breed <input name="breed"></label>
           <label>About this team <textarea name="bio"></textarea></label>
           <label>Photo (optional) <input name="photo" type="file" accept="image/*"></label>
+          <div id="pos-wrap" hidden>
+            <label>Photo position <span class="hint">Slide until everyone's face shows in the preview (left = top of photo, right = bottom).</span>
+              <input name="photo_pos" id="photo-pos" type="range" min="0" max="100" value="20">
+            </label>
+            <div class="pos-preview" id="pos-preview"><img alt="Preview of the team card photo"></div>
+          </div>
           <label>Display order (lower shows first) <input name="sort_order" type="number" value="0"></label>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn" type="submit" id="team-save">Save team</button>
