@@ -31,6 +31,7 @@
       ["gallery.html", "Photo Gallery", "gallery"]
     ]],
     ["teams.html", "Our Teams", "teams"],
+    ["visits.html", "Paw Prints", "visits"],
     ["join.html", "Join the Pack", "join"],
     ["contact.html", "Contact Us", "contact"]
   ];
@@ -63,7 +64,7 @@
   var ftr = $("site-footer");
   if (ftr) {
     var flinks = el("div", { "class": "flinks" });
-    [["about.html", "About Us"], ["teams.html", "Our Teams"], ["gallery.html", "Photo Gallery"], ["join.html", "Join the Pack"], ["contact.html", "Contact Us"]].forEach(function (l) {
+    [["about.html", "About Us"], ["teams.html", "Our Teams"], ["visits.html", "Paw Prints"], ["gallery.html", "Photo Gallery"], ["join.html", "Join the Pack"], ["contact.html", "Contact Us"]].forEach(function (l) {
       flinks.appendChild(el("a", { href: l[0], text: l[1] }));
     });
     ftr.appendChild(el("div", { "class": "wrap" }, [
@@ -107,6 +108,12 @@
   function loadPhotos(limit) {
     if (!client()) return Promise.resolve({ rows: [], sample: true });
     var q = client().from("photos").select("*").order("created_at", { ascending: false });
+    if (limit) q = q.limit(limit);
+    return q.then(function (r) { if (r.error) throw r.error; return { rows: r.data, sample: false }; });
+  }
+  function loadVisits(limit) {
+    if (!client()) return Promise.resolve({ rows: [], sample: true });
+    var q = client().from("visits").select("*").order("visit_date", { ascending: false }).order("created_at", { ascending: false });
     if (limit) q = q.limit(limit);
     return q.then(function (r) { if (r.error) throw r.error; return { rows: r.data, sample: false }; });
   }
@@ -184,6 +191,6 @@
     }).catch(function () { stripEl.closest("section").hidden = true; });
   }
 
-  // shared with page scripts (home.js)
-  window.WHSite = { loadTeams: loadTeams, loadPhotos: loadPhotos, photoUrl: photoUrl, teamCard: teamCard };
+  // shared with page scripts (home.js, visits.js)
+  window.WHSite = { loadTeams: loadTeams, loadPhotos: loadPhotos, loadVisits: loadVisits, photoUrl: photoUrl, teamCard: teamCard };
 })();

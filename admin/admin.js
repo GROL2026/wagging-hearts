@@ -23,6 +23,7 @@
     return;
   }
   var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  window.WHAdmin = { sb: sb }; // shared with the Paw Prints tab (visits.js)
 
   function pubUrl(path) { return sb.storage.from("photos").getPublicUrl(path).data.publicUrl; }
 
