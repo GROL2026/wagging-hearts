@@ -92,8 +92,32 @@
   // ---------- teams ----------
   var teams = [];
   var form = $("team-form");
+
+  // photo position preview
+  var previewUrl = null, previewIsObject = false, existingUrl = null;
+  function renderPreview() {
+    var wrap = $("pos-wrap");
+    if (!previewUrl) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    var img = $("pos-preview").querySelector("img");
+    if (img.getAttribute("src") !== previewUrl) img.src = previewUrl;
+    img.style.objectPosition = "50% " + form.photo_pos.value + "%";
+  }
+  function setPreview(url, isObject) {
+    if (previewIsObject && previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = url; previewIsObject = !!isObject;
+    renderPreview();
+  }
+  form.photo.addEventListener("change", function () {
+    var f = form.photo.files[0];
+    if (f) setPreview(URL.createObjectURL(f), true);
+    else setPreview(existingUrl, false);
+  });
+  form.photo_pos.addEventListener("input", renderPreview);
+
   function resetTeamForm() {
     form.reset(); form.id.value = "";
+    existingUrl = null; setPreview(null, false);
     $("team-form-title").textContent = "Add a team";
     $("team-cancel").hidden = true;
   }
@@ -123,6 +147,9 @@
     form.id.value = t.id; form.dog_name.value = t.dog_name; form.handler_name.value = t.handler_name;
     form.breed.value = t.breed || ""; form.bio.value = t.bio || ""; form.sort_order.value = t.sort_order || 0;
     form.photo.value = "";
+    form.photo_pos.value = (t.photo_pos === null || t.photo_pos === undefined) ? 20 : t.photo_pos;
+    existingUrl = t.photo_path ? pubUrl(t.photo_path) : null;
+    setPreview(existingUrl, false);
     $("team-form-title").textContent = "Edit " + t.dog_name + " (choose a new photo only to replace it)";
     $("team-cancel").hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -139,10 +166,13 @@
     var btn = $("team-save"); btn.disabled = true;
     var id = form.id.value;
     var existing = teams.filter(function (t) { return t.id === id; })[0];
+    var pos = parseInt(form.photo_pos.value, 10);
+    if (isNaN(pos)) pos = 20;
     var row = {
       dog_name: form.dog_name.value.trim(), handler_name: form.handler_name.value.trim(),
       breed: form.breed.value.trim(), bio: form.bio.value.trim(),
-      sort_order: parseInt(form.sort_order.value, 10) || 0
+      sort_order: parseInt(form.sort_order.value, 10) || 0,
+      photo_pos: Math.min(100, Math.max(0, pos))
     };
     var file = form.photo.files[0];
     var newPath = null;

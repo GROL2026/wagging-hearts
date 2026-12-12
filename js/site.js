@@ -110,8 +110,12 @@
   // ---------- teams ----------
   function teamCard(t) {
     var ph = el("div", { "class": "ph" });
-    if (t.photo_path) ph.appendChild(el("img", { src: photoUrl(t.photo_path), alt: t.dog_name + (t.handler_name ? ", handled by " + t.handler_name : ""), loading: "lazy" }));
-    else ph.textContent = "🐕";
+    if (t.photo_path) {
+      var pos = parseInt(t.photo_pos, 10);
+      if (isNaN(pos)) pos = 20;
+      pos = Math.min(100, Math.max(0, pos));
+      ph.appendChild(el("img", { src: photoUrl(t.photo_path), alt: t.dog_name + (t.handler_name ? ", handled by " + t.handler_name : ""), loading: "lazy", style: "object-position:50% " + pos + "%" }));
+    } else ph.textContent = "🐕";
     var sub = [t.breed, t.handler_name ? "Handler: " + t.handler_name : ""].filter(Boolean).join(" • ");
     var body = el("div", { "class": "body" }, [
       el("h3", { text: t.dog_name }),
