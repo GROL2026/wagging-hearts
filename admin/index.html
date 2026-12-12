@@ -44,6 +44,7 @@
     <div class="admin-bar">
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tab-teams" aria-selected="true">Teams</button>
+        <button type="button" role="tab" id="tab-visits" aria-selected="false">Paw Prints</button>
         <button type="button" role="tab" id="tab-photos" aria-selected="false">Photos</button>
         <button type="button" role="tab" id="tab-stats" aria-selected="false">Stats</button>
       </div>
@@ -84,6 +85,31 @@
       </div>
       <h2>Current teams</h2>
       <div id="team-list"></div>
+    </div>
+
+    <div id="pane-visits" hidden>
+      <div class="panel">
+        <h2 id="visit-form-title">Add a visit or event</h2>
+        <form class="stack" id="visit-form">
+          <input type="hidden" name="id">
+          <label>Date <input name="visit_date" type="date" required></label>
+          <label>Title <span class="hint">(for example: Reading with the kids)</span> <input name="title" required></label>
+          <label>Location <span class="hint">(for example: Medina Public Library)</span> <input name="location" required></label>
+          <label>What happened <span class="hint">(optional)</span> <textarea name="description"></textarea></label>
+          <div id="visit-photos-wrap" hidden>
+            <div class="hint" style="margin-bottom:8px">Photos on this visit. The first one is the cover.</div>
+            <div class="pgrid" id="visit-photos"></div>
+          </div>
+          <label>Add photos <span class="hint">(optional, choose several at once)</span> <input name="photos" type="file" accept="image/*" multiple></label>
+          <progress id="visit-prog" value="0" max="1" hidden></progress>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" type="submit" id="visit-save">Save</button>
+            <button class="btn ghost" type="button" id="visit-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+      <h2>All visits and events</h2>
+      <div id="visit-list"></div>
     </div>
 
     <div id="pane-photos" hidden>
@@ -141,5 +167,6 @@
 <script src="../js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
 <script src="admin.js"></script>
+<script src="visits.js"></script>
 </body>
 </html>
