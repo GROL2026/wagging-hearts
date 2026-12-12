@@ -28,21 +28,15 @@
     ["index.html", "Home", "home"],
     ["about.html", "About Us", "about", [
       ["about.html", "Our Story", "about"],
-      ["leaders.html", "Meet the Pack Leaders", "leaders"],
       ["gallery.html", "Photo Gallery", "gallery"]
     ]],
-    ["teams.html", "Our Teams", "teams", [
-      ["teams.html", "Meet the Teams", "teams"],
-      ["in-memory.html", "Forever in Our Hearts", "in-memory"]
-    ]],
-    ["visits.html", "Visits", "visits"],
-    ["news.html", "Tails & Tales", "news"],
+    ["teams.html", "Our Teams", "teams"],
     ["join.html", "Join the Pack", "join"],
     ["contact.html", "Contact Us", "contact"]
   ];
   var hdr = $("site-header");
   if (hdr) {
-    var nav = el("nav", { "class": "main", "aria-label": "Main" });
+    var nav = el("nav", { "class": "main", id: "main-nav", "aria-label": "Main" });
     menu.forEach(function (m) {
       var a = el("a", { href: m[0], text: m[1] });
       if (m[2] === page) a.setAttribute("aria-current", "page");
@@ -59,12 +53,17 @@
     });
     var brand = el("a", { "class": "brand", href: "index.html" });
     brand.innerHTML = 'Wagging Hearts <span>Club</span>';
-    hdr.appendChild(el("div", { "class": "wrap" }, [brand, nav]));
+    var toggle = el("button", { "class": "nav-toggle", type: "button", "aria-expanded": "false", "aria-controls": "main-nav", text: "Menu" });
+    toggle.addEventListener("click", function () {
+      var open = hdr.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    hdr.appendChild(el("div", { "class": "wrap" }, [brand, toggle, nav]));
   }
   var ftr = $("site-footer");
   if (ftr) {
     var flinks = el("div", { "class": "flinks" });
-    [["about.html", "About Us"], ["teams.html", "Our Teams"], ["visits.html", "Visits"], ["news.html", "Tails & Tales"], ["join.html", "Join the Pack"], ["contact.html", "Contact Us"]].forEach(function (l) {
+    [["about.html", "About Us"], ["teams.html", "Our Teams"], ["gallery.html", "Photo Gallery"], ["join.html", "Join the Pack"], ["contact.html", "Contact Us"]].forEach(function (l) {
       flinks.appendChild(el("a", { href: l[0], text: l[1] }));
     });
     ftr.appendChild(el("div", { "class": "wrap" }, [
@@ -184,4 +183,7 @@
       stripEl.appendChild(track);
     }).catch(function () { stripEl.closest("section").hidden = true; });
   }
+
+  // shared with page scripts (home.js)
+  window.WHSite = { loadTeams: loadTeams, loadPhotos: loadPhotos, photoUrl: photoUrl, teamCard: teamCard };
 })();
