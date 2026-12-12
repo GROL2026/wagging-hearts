@@ -213,6 +213,9 @@
     sb.from("photos").select("*").order("created_at", { ascending: false }).then(function (r) {
       if (r.error) return say("Could not load photos: " + r.error.message, false);
       var list = $("photo-list"); list.textContent = "";
+      if (!$("photo-hint")) {
+        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). If none are ticked, the newest photos are used." }), list);
+      }
       if (!r.data.length) list.appendChild(el("p", { "class": "empty", text: "No photos yet." }));
       r.data.forEach(function (p) {
         var del = el("button", { "class": "btn danger small", type: "button", text: "Delete" });
@@ -223,9 +226,21 @@
             return removeFile(p.path).then(function () { say("Photo deleted.", true); loadPhotos(); });
           });
         });
+        var cb = el("input", { type: "checkbox" });
+        cb.checked = !!p.show_home;
+        cb.addEventListener("change", function () {
+          var want = cb.checked;
+          cb.disabled = true;
+          sb.from("photos").update({ show_home: want }).eq("id", p.id).then(function (x) {
+            cb.disabled = false;
+            if (x.error) { cb.checked = !want; return say("Could not update: " + x.error.message, false); }
+            say(want ? "Added to the home page banner." : "Removed from the home page banner.", true);
+          });
+        });
+        var lab = el("label", { style: "display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0" }, [cb, document.createTextNode("Show on home page")]);
         list.appendChild(el("div", { "class": "pitem" }, [
           el("img", { src: pubUrl(p.path), alt: p.caption || "", loading: "lazy" }),
-          el("div", {}, [el("span", { text: p.caption || "(no caption)" }), del])
+          el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, del])
         ]));
       });
     });
