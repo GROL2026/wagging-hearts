@@ -3,25 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visits | Wagging Hearts Club</title>
-<meta name="description" content="Where Wagging Hearts Club therapy dog teams have visited.">
+<title>Paw Prints | Wagging Hearts Club</title>
+<meta name="description" content="A timeline of the places Wagging Hearts Club therapy dog teams have visited and the events we have joined.">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/nav.css">
+<style>
+.timeline{position:relative;margin:30px 0 0;padding-left:36px}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:0;width:3px;background:var(--line);border-radius:2px}
+.tl-year{position:relative;font-family:Georgia,serif;font-size:1.7rem;color:var(--teal);margin:36px 0 16px}
+.tl-year:first-child{margin-top:0}
+.tl-year::before{content:"";position:absolute;left:-34px;top:.45em;width:19px;height:19px;border-radius:50%;background:var(--teal);border:4px solid var(--bg)}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-32px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--coral);border:3px solid var(--bg)}
+.tl-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.tl-date{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.tl-card h3{margin:.15em 0 .2em;font-size:1.35rem}
+.tl-loc{display:flex;gap:6px;align-items:center;color:var(--muted);margin:0 0 .6em}
+.tl-loc svg{flex:none;width:16px;height:16px;fill:var(--teal)}
+.tl-card p.tl-desc{margin:.3em 0 0}
+.tl-pics{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:14px}
+.tl-pics button{padding:0;border:0;background:none;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;display:block}
+.tl-pics img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.tl-pics button:hover img{transform:scale(1.05)}
+</style>
 </head>
 <body data-page="visits">
 <header class="site" id="site-header"></header>
 <main>
 <section class="block">
   <div class="wrap">
-    <h1>Visits</h1>
-    <p class="lead">Where our teams have been wagging, newest first.</p>
-    <p class="notice">Coming soon: a dated archive of our visits, with photos and the teams who went.</p>
-    <p>Want a team at your facility or event? <a href="contact.html">Contact us</a>.</p>
+    <span class="eyebrow">Our journey</span>
+    <h1>Paw Prints</h1>
+    <p class="lead">A timeline of the places we have visited and the events we have joined, newest first.</p>
+    <div id="timeline" class="timeline"><p class="empty">Loading&hellip;</p></div>
   </div>
 </section>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">&times;</button><img alt=""><p></p></div>
 </main>
 <footer class="site" id="site-footer"></footer>
 <script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
 <script src="js/site.js"></script>
+<script src="js/visits.js"></script>
 </body>
 </html>
