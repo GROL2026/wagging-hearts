@@ -3,12 +3,22 @@
   var S = window.WHSite;
   if (!S) return;
   function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
 
-  // ---- rotating photo hero (uses the newest gallery photos; plain teal if none) ----
-  S.loadPhotos(8).then(function (res) {
+  // ---- rotating photo hero: photos ticked "Show on home page" in admin; newest 8 if none are ticked ----
+  S.loadPhotos().then(function (res) {
     var box = $("hero-slides");
     if (!box || !res.rows.length) return;
-    var imgs = res.rows.map(function (p, i) {
+    var picked = res.rows.filter(function (p) { return p.show_home; });
+    var rows = (picked.length ? picked : res.rows).slice(0, 8);
+    var imgs = rows.map(function (p, i) {
       var im = document.createElement("img");
       im.src = S.photoUrl(p.path);
       im.alt = "";
@@ -41,4 +51,31 @@
     res.rows.slice(0, 3).forEach(function (t) { grid.appendChild(S.teamCard(t)); });
     $("home-teams-section").hidden = false;
   }).catch(hideCount);
+
+  // ---- latest 3 Paw Prints ----
+  function fmt(iso) {
+    var p = String(iso).split("-");
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  }
+  var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="currentColor" style="vertical-align:-2px;margin-right:5px"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  S.loadVisits(3).then(function (res) {
+    var grid = $("home-visits");
+    if (res.sample || !res.rows.length || !grid) return;
+    res.rows.forEach(function (v) {
+      var kids = [];
+      var cover = (v.photo_paths || [])[0];
+      if (cover) kids.push(el("img", { src: S.photoUrl(cover), alt: v.title + " at " + v.location, loading: "lazy" }));
+      var loc = el("p", { "class": "hv-loc" });
+      loc.innerHTML = PIN;
+      loc.appendChild(document.createTextNode(v.location));
+      kids.push(el("div", { "class": "hv-body" }, [
+        el("div", { "class": "hv-date", text: fmt(v.visit_date) }),
+        el("h3", { text: v.title }),
+        loc
+      ]));
+      grid.appendChild(el("a", { "class": "hv-card", href: "visits.html" }, kids));
+    });
+    $("home-visits-section").hidden = false;
+  }).catch(function () {});
 })();
