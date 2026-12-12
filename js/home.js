@@ -27,19 +27,18 @@
     }, 6000);
   }).catch(function () {});
 
-  // ---- team count and a preview of the first teams ----
-  S.loadTeams().then(function (res) {
+  // ---- team count (shown once there are at least 3 teams) and a preview of the first teams ----
+  function hideCount() {
     var count = $("stat-teams");
-    if (res.sample || !res.rows.length) {
-      if (count) count.parentNode.hidden = true;
-      return;
-    }
-    if (count) count.textContent = String(res.rows.length);
+    if (count) count.parentNode.hidden = true;
+  }
+  S.loadTeams().then(function (res) {
+    if (res.sample || !res.rows.length) { hideCount(); return; }
+    var count = $("stat-teams");
+    if (res.rows.length >= 3 && count) count.textContent = String(res.rows.length);
+    else hideCount();
     var grid = $("home-teams");
     res.rows.slice(0, 3).forEach(function (t) { grid.appendChild(S.teamCard(t)); });
     $("home-teams-section").hidden = false;
-  }).catch(function () {
-    var count = $("stat-teams");
-    if (count) count.parentNode.hidden = true;
-  });
+  }).catch(hideCount);
 })();
