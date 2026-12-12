@@ -4,81 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wagging Hearts Club | Therapy Dogs in Northeast Ohio</title>
-<meta name="description" content="Wagging Hearts Club is a therapy dog chapter of Bright and Beautiful Therapy Dogs. Bringing smiles, one wag at a time.">
+<meta name="description" content="Wagging Hearts Club is a therapy dog chapter of Bright and Beautiful Therapy Dogs serving Medina, Cuyahoga, Summit and Wayne counties. Bringing smiles, one wag at a time.">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/nav.css">
-<style>
-.qrbox{width:190px;margin:12px auto;background:#fff;padding:10px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.qrbox svg{display:block;width:100%;height:auto}
-</style>
 </head>
 <body data-page="home">
 <header class="site" id="site-header"></header>
 <main>
-<section class="hero">
-  <div class="wrap">
+
+<section class="hero2" id="hero">
+  <div class="slides" id="hero-slides" aria-hidden="true"></div>
+  <div class="inner">
     <h1>Wagging Hearts Club</h1>
     <p class="tag">Bringing smiles, one wag at a time.</p>
+    <p class="sub">Volunteer therapy dog teams serving Medina, Cuyahoga, Summit and Wayne counties in Northeast Ohio.</p>
     <a class="btn" href="contact.html">Request a visit</a>
     <a class="btn ghost" href="teams.html">Meet our teams</a>
-    <a class="btn ghost" href="gallery.html">See the gallery</a>
   </div>
-  <div class="run-lane" aria-hidden="false"><svg class="runner" viewBox="0 0 130 90" role="img" aria-label="A cartoon Brittany spaniel running">
-  <g class="body-bob">
-    <g class="tail"><path d="M14 38 Q2 30 6 18 Q14 26 22 34Z" fill="#e8923c"/></g>
-    <ellipse cx="62" cy="42" rx="38" ry="19" fill="#fff"/>
-    <path d="M40 30 Q58 20 84 30 Q70 40 44 40Z" fill="#e8923c"/>
-    <g class="leg a"><rect x="38" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
-    <g class="leg b"><rect x="52" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
-    <g class="leg b"><rect x="78" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
-    <g class="leg a"><rect x="92" y="52" width="9" height="28" rx="4.5" fill="#fff" stroke="#e8923c" stroke-width="1.5"/></g>
-    <circle cx="106" cy="30" r="15" fill="#fff"/>
-    <path d="M96 20 Q108 12 118 22 L112 30 Q104 26 96 30Z" fill="#e8923c"/>
-    <path d="M92 26 Q84 40 92 52 Q100 46 100 34Z" fill="#c9722a"/>
-    <ellipse cx="121" cy="34" rx="5" ry="4" fill="#2b2a33"/>
-    <circle cx="111" cy="28" r="2.2" fill="#2b2a33"/>
-    <path d="M114 40 Q120 46 122 40" stroke="#e8604c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  </g>
-</svg></div>
 </section>
+
 <section class="block">
-  <div class="wrap">
-    <h2>Therapy dog teams who love to visit</h2>
-    <p class="lead">We are a chapter of Bright and Beautiful Therapy Dogs. Our volunteer handlers and their dogs visit hospitals, schools, libraries, nursing homes and community events.</p>
-    <p>Want a team to visit your organization? <a href="contact.html">Contact us</a> or email <a href="mailto:wagginghearts@fairclouds.com?subject=Visit%20request">wagginghearts@fairclouds.com</a>.</p>
+  <div class="wrap center">
+    <span class="eyebrow">Who we are</span>
+    <h2>Comfort with a wagging tail</h2>
+    <p class="lead">We are a chapter of Bright and Beautiful Therapy Dogs. Our volunteer handlers and their dogs bring calm, connection and a few smiles to the people who need them.</p>
   </div>
 </section>
+
 <section class="block alt">
   <div class="wrap">
-    <h2>Recent moments</h2>
-    <div class="strip" id="strip" aria-label="Recent photos"></div>
-    <p style="margin-top:14px"><a href="gallery.html">See the full gallery &rarr;</a></p>
+    <div class="center">
+      <span class="eyebrow">What we do</span>
+      <h2>Where our teams visit</h2>
+    </div>
+    <div class="features">
+      <div class="feature"><h3>Hospitals</h3><p>A friendly, calming visitor for patients, families and staff.</p></div>
+      <div class="feature"><h3>Schools &amp; libraries</h3><p>Readers and students gain confidence with a patient listener.</p></div>
+      <div class="feature"><h3>Nursing homes</h3><p>Familiar tail wags and warm company for residents.</p></div>
+      <div class="feature"><h3>Youth &amp; community</h3><p>Weekly visits with children at a counseling center, plus community events.</p></div>
+    </div>
   </div>
 </section>
-<section class="block">
-  <div class="wrap" style="text-align:center">
-    <h2>Scan to visit</h2>
-    <div class="qrbox" id="qr" role="img" aria-label="QR code for wagginghearts.fairclouds.com"></div>
-    <p>wagginghearts.fairclouds.com</p>
+
+<section class="stats" id="stats">
+  <div class="wrap grid3">
+    <div><b id="stat-teams">&nbsp;</b><span>therapy dog teams</span></div>
+    <div><b>4</b><span>Northeast Ohio counties</span></div>
+    <div><b>Weekly</b><span>visits with children</span></div>
   </div>
 </section>
+
+<section class="block" id="home-teams-section" hidden>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Our teams</span>
+      <h2>Meet some of the pack</h2>
+    </div>
+    <div class="grid" id="home-teams" style="margin-top:28px"></div>
+    <p class="more center"><a class="btn ghost" href="teams.html">See all teams</a></p>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Recent moments</span>
+      <h2>Out and about</h2>
+    </div>
+    <div class="strip" id="strip" aria-label="Recent photos" style="margin-top:24px"></div>
+    <p class="more center"><a class="btn ghost" href="gallery.html">See the full gallery</a></p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Want a team to visit?</h2>
+    <p>Tell us about your facility or event and we will be in touch. Or join us: we welcome new volunteers.</p>
+    <a class="btn" href="contact.html">Request a visit</a>
+    <a class="btn ghost" href="join.html">Join the pack</a>
+  </div>
+</section>
+
 </main>
 <footer class="site" id="site-footer"></footer>
 <script src="js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="js/site.js"></script>
-<script>
-(function () {
-  var box = document.getElementById("qr");
-  if (!box || !window.qrcode) return;
-  try {
-    var q = window.qrcode(0, "M");
-    q.addData("https://wagginghearts.fairclouds.com");
-    q.make();
-    box.innerHTML = q.createSvgTag({ scalable: true, margin: 2 });
-  } catch (e) { box.parentNode.hidden = true; }
-})();
-</script>
+<script src="js/home.js"></script>
 </body>
 </html>
