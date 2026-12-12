@@ -214,7 +214,7 @@
       if (r.error) return say("Could not load photos: " + r.error.message, false);
       var list = $("photo-list"); list.textContent = "";
       if (!$("photo-hint")) {
-        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). If none are ticked, the newest photos are used." }), list);
+        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). Then use the slider to choose which part of the photo shows. If none are ticked, the newest photos are used." }), list);
       }
       if (!r.data.length) list.appendChild(el("p", { "class": "empty", text: "No photos yet." }));
       r.data.forEach(function (p) {
@@ -226,6 +226,24 @@
             return removeFile(p.path).then(function () { say("Photo deleted.", true); loadPhotos(); });
           });
         });
+
+        // banner framing (only shown when the photo is ticked for the home page)
+        var pos = num(p.hero_pos, 15, 0, 100);
+        var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;object-fit:cover;object-position:50% " + pos + "%" });
+        var prev = el("div", { style: "width:100%;aspect-ratio:16/5;overflow:hidden;border-radius:8px;background:#ddd;margin:4px 0" }, [pimg]);
+        var sl = el("input", { type: "range", min: "0", max: "100", value: String(pos), "aria-label": "Banner framing, top to bottom" });
+        sl.addEventListener("input", function () { pimg.style.objectPosition = "50% " + sl.value + "%"; });
+        sl.addEventListener("change", function () {
+          sb.from("photos").update({ hero_pos: num(sl.value, 15, 0, 100) }).eq("id", p.id).then(function (x) {
+            if (x.error) return say("Could not save framing: " + x.error.message, false);
+            say("Banner framing saved.", true);
+          });
+        });
+        var frame = el("div", { style: "margin:6px 0" }, [
+          el("span", { "class": "hint", text: "Banner preview. Slide to choose top ↔ bottom." }), prev, sl
+        ]);
+        frame.hidden = !p.show_home;
+
         var cb = el("input", { type: "checkbox" });
         cb.checked = !!p.show_home;
         cb.addEventListener("change", function () {
@@ -234,13 +252,14 @@
           sb.from("photos").update({ show_home: want }).eq("id", p.id).then(function (x) {
             cb.disabled = false;
             if (x.error) { cb.checked = !want; return say("Could not update: " + x.error.message, false); }
+            frame.hidden = !want;
             say(want ? "Added to the home page banner." : "Removed from the home page banner.", true);
           });
         });
         var lab = el("label", { style: "display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0" }, [cb, document.createTextNode("Show on home page")]);
         list.appendChild(el("div", { "class": "pitem" }, [
           el("img", { src: pubUrl(p.path), alt: p.caption || "", loading: "lazy" }),
-          el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, del])
+          el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, frame, del])
         ]));
       });
     });

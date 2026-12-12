@@ -22,7 +22,9 @@
       var im = document.createElement("img");
       im.src = S.photoUrl(p.path);
       im.alt = "";
-      im.style.objectPosition = "50% 15%"; // keep faces (usually in the upper part) in view
+      var pos = parseInt(p.hero_pos, 10);
+      if (isNaN(pos)) pos = 15;
+      im.style.objectPosition = "50% " + Math.min(100, Math.max(0, pos)) + "%"; // framing set per photo in admin
       if (i === 0) im.className = "on";
       box.appendChild(im);
       return im;
