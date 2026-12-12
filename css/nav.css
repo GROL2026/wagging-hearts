@@ -14,3 +14,7 @@ footer.site .flinks a{color:inherit}
   nav.main .dd>a::after{content:""}
   nav.main .sub{display:flex;position:static;border:0;box-shadow:none;background:none;padding:0 0 0 16px;min-width:0}
 }
+
+/* Team cards: portrait photo box, anchored near the top so heads are not cut off */
+.card .ph{aspect-ratio:3/4}
+.card .ph img{object-position:50% 20%}
