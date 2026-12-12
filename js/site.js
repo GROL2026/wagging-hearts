@@ -18,19 +18,39 @@
   function $(id) { return document.getElementById(id); }
 
   // ---------- header / footer ----------
-  var links = [
+  // [href, label, page id, optional submenu of [href, label, page id]]
+  var menu = [
     ["index.html", "Home", "home"],
-    ["teams.html", "Our Teams", "teams"],
-    ["gallery.html", "Gallery", "gallery"],
-    ["about.html", "About", "about"]
+    ["about.html", "About Us", "about", [
+      ["about.html", "Our Story", "about"],
+      ["leaders.html", "Meet the Pack Leaders", "leaders"],
+      ["gallery.html", "Photo Gallery", "gallery"]
+    ]],
+    ["teams.html", "Our Teams", "teams", [
+      ["teams.html", "Meet the Teams", "teams"],
+      ["in-memory.html", "Forever in Our Hearts", "in-memory"]
+    ]],
+    ["visits.html", "Visits", "visits"],
+    ["news.html", "Tails & Tales", "news"],
+    ["join.html", "Join the Pack", "join"],
+    ["contact.html", "Contact Us", "contact"]
   ];
   var hdr = $("site-header");
   if (hdr) {
     var nav = el("nav", { "class": "main", "aria-label": "Main" });
-    links.forEach(function (l) {
-      var a = el("a", { href: l[0], text: l[1] });
-      if (l[2] === page) a.setAttribute("aria-current", "page");
-      nav.appendChild(a);
+    menu.forEach(function (m) {
+      var a = el("a", { href: m[0], text: m[1] });
+      if (m[2] === page) a.setAttribute("aria-current", "page");
+      if (!m[3]) { nav.appendChild(a); return; }
+      var sub = el("div", { "class": "sub" });
+      var here = false;
+      m[3].forEach(function (k) {
+        var ka = el("a", { href: k[0], text: k[1] });
+        if (k[2] === page) { ka.setAttribute("aria-current", "page"); here = true; }
+        sub.appendChild(ka);
+      });
+      var dd = el("div", { "class": "dd" + (here ? " here" : "") }, [a, sub]);
+      nav.appendChild(dd);
     });
     var brand = el("a", { "class": "brand", href: "index.html" });
     brand.innerHTML = 'Wagging Hearts <span>Club</span>';
@@ -38,7 +58,12 @@
   }
   var ftr = $("site-footer");
   if (ftr) {
+    var flinks = el("div", { "class": "flinks" });
+    [["about.html", "About Us"], ["teams.html", "Our Teams"], ["visits.html", "Visits"], ["news.html", "Tails & Tales"], ["join.html", "Join the Pack"], ["contact.html", "Contact Us"]].forEach(function (l) {
+      flinks.appendChild(el("a", { href: l[0], text: l[1] }));
+    });
     ftr.appendChild(el("div", { "class": "wrap" }, [
+      flinks,
       el("div", { text: "Wagging Hearts Club • A Bright and Beautiful Therapy Dogs chapter" }),
       el("div", {}, [document.createTextNode("Contact us: "), el("a", { href: "mailto:" + EMAIL, text: EMAIL, style: "color:inherit;text-decoration:underline" })]),
       el("div", { text: "Bringing smiles, one wag at a time." })

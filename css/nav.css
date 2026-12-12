@@ -1,0 +1,16 @@
+/* Dropdown navigation (step 1) */
+nav.main{align-items:center}
+nav.main .dd{position:relative}
+nav.main .dd>a::after{content:" \25BE";font-size:.75em}
+nav.main .dd.here>a{background:var(--sand)}
+nav.main .sub{display:none;position:absolute;left:0;top:100%;min-width:220px;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:20}
+nav.main .dd:hover>.sub,nav.main .dd:focus-within>.sub{display:flex}
+nav.main .sub a{border-radius:8px;white-space:nowrap}
+footer.site .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-bottom:10px}
+footer.site .flinks a{color:inherit}
+@media (max-width:760px){
+  header.site{position:static}
+  nav.main{width:100%;flex-direction:column;align-items:stretch;gap:2px}
+  nav.main .dd>a::after{content:""}
+  nav.main .sub{display:flex;position:static;border:0;box-shadow:none;background:none;padding:0 0 0 16px;min-width:0}
+}
