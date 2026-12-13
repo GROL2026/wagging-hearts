@@ -99,8 +99,8 @@
   }
 
   var SAMPLE_TEAMS = [
-    { handler_name: "Sample Handler", dog_name: "Sample Dog", breed: "Brittany", bio: "Sample team shown until the site is connected to its database." },
-    { handler_name: "Sample Handler", dog_name: "Sample Dog", breed: "Golden Retriever", bio: "Teams you add on the admin page replace these." }
+    { handler_name: "Sample Handler", dog_name: "Sample Dog", breed: "Brittany" },
+    { handler_name: "Sample Handler", dog_name: "Sample Dog", breed: "Golden Retriever" }
   ];
 
   function loadTeams() {
@@ -143,8 +143,7 @@
     if (t.handler_name) sub.appendChild(document.createTextNode("Handler: " + t.handler_name));
     var body = el("div", { "class": "body" }, [
       el("h3", { text: t.dog_name }),
-      sub.firstChild ? sub : null,
-      t.bio ? el("p", { text: t.bio }) : null
+      sub.firstChild ? sub : null
     ]);
     return el("article", { "class": "card" }, [ph, body]);
   }

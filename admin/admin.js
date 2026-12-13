@@ -163,7 +163,7 @@
   }
   function editTeam(t) {
     form.id.value = t.id; form.dog_name.value = t.dog_name; form.handler_name.value = t.handler_name;
-    form.breed.value = t.breed || ""; form.bio.value = t.bio || ""; form.sort_order.value = t.sort_order || 0;
+    form.breed.value = t.breed || ""; form.sort_order.value = t.sort_order || 0;
     form.photo.value = "";
     form.photo_pos.value = num(t.photo_pos, 20, 0, 100);
     form.photo_x.value = num(t.photo_x, 50, 0, 100);
@@ -188,7 +188,7 @@
     var existing = teams.filter(function (t) { return t.id === id; })[0];
     var row = {
       dog_name: form.dog_name.value.trim(), handler_name: form.handler_name.value.trim(),
-      breed: form.breed.value.trim(), bio: form.bio.value.trim(),
+      breed: form.breed.value.trim(),
       sort_order: parseInt(form.sort_order.value, 10) || 0,
       photo_pos: num(form.photo_pos.value, 20, 0, 100),
       photo_x: num(form.photo_x.value, 50, 0, 100),
@@ -198,7 +198,8 @@
     var newPath = null;
     var step = file ? uploadImage(file, "teams").then(function (p) { newPath = p; row.photo_path = p; }) : Promise.resolve();
     step.then(function () {
-      return id ? sb.from("teams").update(row).eq("id", id) : sb.from("teams").insert(row);
+      // no "About this team" any more; new rows send an empty bio in case the column is NOT NULL
+      return id ? sb.from("teams").update(row).eq("id", id) : sb.from("teams").insert(Object.assign({ bio: "" }, row));
     }).then(function (r) {
       if (r.error) throw r.error;
       if (newPath && existing) return removeFile(existing.photo_path);
