@@ -8,6 +8,11 @@
     if (isNaN(n)) n = def;
     return Math.min(100, Math.max(0, n));
   }
+  function zoomOf(v) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) n = 100;
+    return Math.min(300, Math.max(100, n));
+  }
 
   // ---- rotating photo hero: photos ticked "Show on home page" in admin; newest 8 if none are ticked ----
   S.loadPhotos().then(function (res) {
@@ -17,9 +22,12 @@
     var rows = (picked.length ? picked : res.rows).slice(0, 8);
     var imgs = rows.map(function (p, i) {
       var im = document.createElement("img");
+      var x = pct(p.hero_x, 50), y = pct(p.hero_pos, 15);
       im.src = S.photoUrl(p.path);
       im.alt = "";
-      im.style.objectPosition = pct(p.hero_x, 50) + "% " + pct(p.hero_pos, 15) + "%"; // framing set per photo in admin
+      im.style.objectPosition = x + "% " + y + "%"; // framing and zoom set per photo in admin
+      im.style.transformOrigin = x + "% " + y + "%";
+      im.style.transform = "scale(" + (zoomOf(p.hero_zoom) / 100) + ")";
       if (i === 0) im.className = "on";
       box.appendChild(im);
       return im;
