@@ -35,14 +35,11 @@
     }, 6000);
   }).catch(function () {});
 
-  // ---- team count in the numbers bar (shown once there are at least 3 teams) ----
-  function hideCount() {
-    var count = $("stat-teams");
-    if (count) count.parentNode.hidden = true;
-  }
+  // ---- team count bar: appears only once there are at least 3 teams ----
   S.loadTeams().then(function (res) {
-    var count = $("stat-teams");
-    if (res.sample || res.rows.length < 3 || !count) { hideCount(); return; }
+    var count = $("stat-teams"), bar = $("stats");
+    if (res.sample || res.rows.length < 3 || !count || !bar) return;
     count.textContent = String(res.rows.length);
-  }).catch(hideCount);
+    bar.hidden = false;
+  }).catch(function () {});
 })();
