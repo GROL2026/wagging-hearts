@@ -55,6 +55,7 @@
     $("tab-teams").setAttribute("aria-selected", which === "teams");
     $("tab-photos").setAttribute("aria-selected", which === "photos");
     $("tab-stats").setAttribute("aria-selected", which === "stats");
+    if (which === "photos") previews.forEach(layoutPreview); // previews can't be measured while the pane is hidden
     if (which === "stats") initStats();
   }
   $("tab-teams").addEventListener("click", function () { tab("teams"); });
