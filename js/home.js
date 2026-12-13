@@ -42,12 +42,4 @@
       imgs[cur].className = "on";
     }, 6000);
   }).catch(function () {});
-
-  // ---- team count bar: appears only once there are at least 3 teams ----
-  S.loadTeams().then(function (res) {
-    var count = $("stat-teams"), bar = $("stats");
-    if (res.sample || res.rows.length < 3 || !count || !bar) return;
-    count.textContent = String(res.rows.length);
-    bar.hidden = false;
-  }).catch(function () {});
 })();
