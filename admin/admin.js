@@ -209,13 +209,29 @@
   });
 
   // ---------- photos ----------
+  var previews = [];
+  // The home banner is 16:9, at least 440px tall, at most 90% of the window height (see .hero2 in css/nav.css).
+  // This draws the preview in that same shape for the window you are looking at, with the same dark shade and title on top.
+  function layoutPreview(o) {
+    var w = window.innerWidth, h = window.innerHeight;
+    var bh = Math.max(440, Math.min(w * 9 / 16, h * 0.9));
+    o.prev.style.aspectRatio = w + " / " + bh;
+    var pw = o.prev.clientWidth;
+    if (!pw) return;
+    var k = pw / w;
+    o.t1.style.fontSize = (Math.min(57.6, Math.max(35.2, w * 0.06)) * k) + "px";
+    o.t2.style.fontSize = (Math.min(27.2, Math.max(20, w * 0.03)) * k) + "px";
+  }
+  window.addEventListener("resize", function () { previews.forEach(layoutPreview); });
+
   function loadPhotos() {
     sb.from("photos").select("*").order("created_at", { ascending: false }).then(function (r) {
       if (r.error) return say("Could not load photos: " + r.error.message, false);
       var list = $("photo-list"); list.textContent = "";
-      list.style.gridTemplateColumns = "repeat(auto-fill,minmax(320px,1fr))"; // wide cards so the banner preview is easy to judge
+      previews = [];
+      list.style.gridTemplateColumns = "repeat(auto-fill,minmax(320px,1fr))";
       if (!$("photo-hint")) {
-        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). Then use the sliders to choose which part of the photo shows. If none are ticked, the newest photos are used." }), list);
+        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). The preview is the shape of the real banner on this screen. Use the sliders to choose which part of the photo shows. If none are ticked, the newest photos are used." }), list);
       }
       if (!r.data.length) list.appendChild(el("p", { "class": "empty", text: "No photos yet." }));
       r.data.forEach(function (p) {
@@ -232,8 +248,14 @@
         var posY = num(p.hero_pos, 15, 0, 100);
         var posX = num(p.hero_x, 50, 0, 100);
         var zoom = num(p.hero_zoom, 100, 100, 300);
-        var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;object-fit:cover;object-position:" + posX + "% " + posY + "%;transform-origin:" + posX + "% " + posY + "%;transform:scale(" + (zoom / 100) + ")" });
-        var prev = el("div", { style: "width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#ddd;margin:4px 0" }, [pimg]);
+        var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:" + posX + "% " + posY + "%;transform-origin:" + posX + "% " + posY + "%;transform:scale(" + (zoom / 100) + ")" });
+        var shade = el("div", { style: "position:absolute;inset:0;padding:0;display:block;background:linear-gradient(180deg,rgba(8,38,43,.45),rgba(8,38,43,.7));pointer-events:none" });
+        var t1 = el("div", { style: "padding:0;font-family:Georgia,serif;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)", text: "Wagging Hearts Club" });
+        var t2 = el("div", { style: "padding:0;font-family:Georgia,serif;font-style:italic;line-height:1.3;color:#fff", text: "Bringing smiles, one wag at a time." });
+        var words = el("div", { style: "position:absolute;inset:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;pointer-events:none" }, [t1, t2]);
+        var prev = el("div", { style: "position:relative;display:block;padding:0;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#154f56;margin:4px 0 10px" }, [pimg, shade, words]);
+        var pv = { prev: prev, t1: t1, t2: t2 };
+        previews.push(pv);
         var slY = el("input", { type: "range", min: "0", max: "100", value: String(posY), "aria-label": "Banner framing, top to bottom" });
         var slX = el("input", { type: "range", min: "0", max: "100", value: String(posX), "aria-label": "Banner framing, left to right" });
         var slZ = el("input", { type: "range", min: "100", max: "300", value: String(zoom), "aria-label": "Banner zoom, whole photo to closer" });
@@ -250,12 +272,23 @@
         }
         slY.addEventListener("input", paint); slX.addEventListener("input", paint); slZ.addEventListener("input", paint);
         slY.addEventListener("change", save); slX.addEventListener("change", save); slZ.addEventListener("change", save);
-        var frame = el("div", { style: "margin:6px 0" }, [
-          el("span", { "class": "hint", text: "Banner preview. Up / down:" }), prev, slY,
-          el("span", { "class": "hint", text: "Left / right:", style: "display:block;margin-top:4px" }), slX,
-          el("span", { "class": "hint", text: "Zoom (left = whole photo, right = closer):", style: "display:block;margin-top:4px" }), slZ
+        var lblStyle = "display:block;margin-top:6px;padding:0";
+        var frame = el("div", { style: "margin:6px 0;padding:0;max-width:960px" }, [
+          el("span", { "class": "hint", text: "Banner preview (same shape as the real banner on this screen)", style: lblStyle }), prev,
+          el("span", { "class": "hint", text: "Up / down:", style: lblStyle }), slY,
+          el("span", { "class": "hint", text: "Left / right:", style: lblStyle }), slX,
+          el("span", { "class": "hint", text: "Zoom (left = whole photo, right = closer):", style: lblStyle }), slZ
         ]);
         frame.hidden = !p.show_home;
+
+        var thumb = el("img", { src: pubUrl(p.path), alt: p.caption || "", loading: "lazy" });
+        var card = el("div", { "class": "pitem" });
+        // a ticked photo takes the full row and shows only the banner preview, so the preview can be big
+        function layoutCard(on) {
+          card.style.gridColumn = on ? "1 / -1" : "";
+          thumb.style.display = on ? "none" : "";
+          if (on) layoutPreview(pv);
+        }
 
         var cb = el("input", { type: "checkbox", style: "width:auto;flex:none" });
         cb.checked = !!p.show_home;
@@ -266,14 +299,15 @@
             cb.disabled = false;
             if (x.error) { cb.checked = !want; return say("Could not update: " + x.error.message, false); }
             frame.hidden = !want;
+            layoutCard(want);
             say(want ? "Added to the home page banner." : "Removed from the home page banner.", true);
           });
         });
         var lab = el("label", { style: "display:flex;gap:8px;align-items:center;font-size:.9rem;margin:4px 0" }, [cb, document.createTextNode("Show on home page")]);
-        list.appendChild(el("div", { "class": "pitem" }, [
-          el("img", { src: pubUrl(p.path), alt: p.caption || "", loading: "lazy" }),
-          el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, frame, del])
-        ]));
+        card.appendChild(thumb);
+        card.appendChild(el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, frame, del]));
+        list.appendChild(card);
+        layoutCard(!!p.show_home);
       });
     });
   }
