@@ -26,15 +26,12 @@
   // [href, label, page id, optional submenu of [href, label, page id]]
   var menu = [
     ["index.html", "Home", "home"],
-    ["about.html", "About Us", "about", [
-      ["about.html", "Our Story", "about"],
-      ["gallery.html", "Photo Gallery", "gallery"]
-    ]],
+    ["about.html", "About Us", "about"],
     ["teams.html", "Our Teams", "teams", [
       ["teams.html", "Meet the Teams", "teams"],
       ["in-memory.html", "Forever in Our Hearts", "in-memory"]
     ]],
-    ["visits.html", "Paw Prints", "visits"],
+    ["visits.html", "Events", "visits"],
     ["join.html", "Join the Pack", "join"],
     ["contact.html", "Contact Us", "contact"]
   ];
@@ -67,7 +64,7 @@
   var ftr = $("site-footer");
   if (ftr) {
     var flinks = el("div", { "class": "flinks" });
-    [["about.html", "About Us"], ["teams.html", "Our Teams"], ["visits.html", "Paw Prints"], ["gallery.html", "Photo Gallery"], ["join.html", "Join the Pack"], ["contact.html", "Contact Us"]].forEach(function (l) {
+    [["about.html", "About Us"], ["teams.html", "Our Teams"], ["visits.html", "Events"], ["join.html", "Join the Pack"], ["contact.html", "Contact Us"]].forEach(function (l) {
       flinks.appendChild(el("a", { href: l[0], text: l[1] }));
     });
     ftr.appendChild(el("div", { "class": "wrap" }, [
