@@ -213,6 +213,7 @@
     sb.from("photos").select("*").order("created_at", { ascending: false }).then(function (r) {
       if (r.error) return say("Could not load photos: " + r.error.message, false);
       var list = $("photo-list"); list.textContent = "";
+      list.style.gridTemplateColumns = "repeat(auto-fill,minmax(320px,1fr))"; // wide cards so the banner preview is easy to judge
       if (!$("photo-hint")) {
         list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). Then use the sliders to choose which part of the photo shows. If none are ticked, the newest photos are used." }), list);
       }
@@ -232,7 +233,7 @@
         var posX = num(p.hero_x, 50, 0, 100);
         var zoom = num(p.hero_zoom, 100, 100, 300);
         var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;object-fit:cover;object-position:" + posX + "% " + posY + "%;transform-origin:" + posX + "% " + posY + "%;transform:scale(" + (zoom / 100) + ")" });
-        var prev = el("div", { style: "width:100%;aspect-ratio:16/5;overflow:hidden;border-radius:8px;background:#ddd;margin:4px 0" }, [pimg]);
+        var prev = el("div", { style: "width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#ddd;margin:4px 0" }, [pimg]);
         var slY = el("input", { type: "range", min: "0", max: "100", value: String(posY), "aria-label": "Banner framing, top to bottom" });
         var slX = el("input", { type: "range", min: "0", max: "100", value: String(posX), "aria-label": "Banner framing, left to right" });
         var slZ = el("input", { type: "range", min: "100", max: "300", value: String(zoom), "aria-label": "Banner zoom, whole photo to closer" });
@@ -256,7 +257,7 @@
         ]);
         frame.hidden = !p.show_home;
 
-        var cb = el("input", { type: "checkbox" });
+        var cb = el("input", { type: "checkbox", style: "width:auto;flex:none" });
         cb.checked = !!p.show_home;
         cb.addEventListener("change", function () {
           var want = cb.checked;
@@ -268,7 +269,7 @@
             say(want ? "Added to the home page banner." : "Removed from the home page banner.", true);
           });
         });
-        var lab = el("label", { style: "display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0" }, [cb, document.createTextNode("Show on home page")]);
+        var lab = el("label", { style: "display:flex;gap:8px;align-items:center;font-size:.9rem;margin:4px 0" }, [cb, document.createTextNode("Show on home page")]);
         list.appendChild(el("div", { "class": "pitem" }, [
           el("img", { src: pubUrl(p.path), alt: p.caption || "", loading: "lazy" }),
           el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, frame, del])
