@@ -80,7 +80,7 @@ nav.main .sub a{border-radius:8px;white-space:nowrap}
 .cta .btn.ghost{color:#fff;border-color:#fff}
 
 /* ---- team cards: portrait photo box; framing set per team ---- */
-.card .ph{aspect-ratio:3/4}
+.card .ph{aspect-ratio:3/4;overflow:hidden} /* overflow:hidden keeps a zoomed photo inside its box instead of covering the name */
 .card .ph img{object-position:50% 20%}
 .card{transition:transform .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-3px)}

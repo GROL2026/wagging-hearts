@@ -136,10 +136,14 @@
       var st = "object-position:" + x + "% " + y + "%;transform-origin:" + x + "% " + y + "%;transform:scale(" + (z / 100) + ")";
       ph.appendChild(el("img", { src: photoUrl(t.photo_path), alt: t.dog_name + (t.handler_name ? ", handled by " + t.handler_name : ""), loading: "lazy", style: st }));
     } else ph.textContent = "🐕";
-    var sub = [t.breed, t.handler_name ? "Handler: " + t.handler_name : ""].filter(Boolean).join(" • ");
+    // dog's name, then Breed and Handler each on their own line
+    var sub = el("p", { "class": "sub" });
+    if (t.breed) sub.appendChild(document.createTextNode("Breed: " + t.breed));
+    if (t.breed && t.handler_name) sub.appendChild(document.createElement("br"));
+    if (t.handler_name) sub.appendChild(document.createTextNode("Handler: " + t.handler_name));
     var body = el("div", { "class": "body" }, [
       el("h3", { text: t.dog_name }),
-      el("p", { "class": "sub", text: sub }),
+      sub.firstChild ? sub : null,
       t.bio ? el("p", { text: t.bio }) : null
     ]);
     return el("article", { "class": "card" }, [ph, body]);
