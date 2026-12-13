@@ -230,22 +230,29 @@
         // banner framing (only shown when the photo is ticked for the home page)
         var posY = num(p.hero_pos, 15, 0, 100);
         var posX = num(p.hero_x, 50, 0, 100);
-        var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;object-fit:cover;object-position:" + posX + "% " + posY + "%" });
+        var zoom = num(p.hero_zoom, 100, 100, 300);
+        var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;object-fit:cover;object-position:" + posX + "% " + posY + "%;transform-origin:" + posX + "% " + posY + "%;transform:scale(" + (zoom / 100) + ")" });
         var prev = el("div", { style: "width:100%;aspect-ratio:16/5;overflow:hidden;border-radius:8px;background:#ddd;margin:4px 0" }, [pimg]);
         var slY = el("input", { type: "range", min: "0", max: "100", value: String(posY), "aria-label": "Banner framing, top to bottom" });
         var slX = el("input", { type: "range", min: "0", max: "100", value: String(posX), "aria-label": "Banner framing, left to right" });
-        function paint() { pimg.style.objectPosition = slX.value + "% " + slY.value + "%"; }
+        var slZ = el("input", { type: "range", min: "100", max: "300", value: String(zoom), "aria-label": "Banner zoom, whole photo to closer" });
+        function paint() {
+          pimg.style.objectPosition = slX.value + "% " + slY.value + "%";
+          pimg.style.transformOrigin = slX.value + "% " + slY.value + "%";
+          pimg.style.transform = "scale(" + (num(slZ.value, 100, 100, 300) / 100) + ")";
+        }
         function save() {
-          sb.from("photos").update({ hero_pos: num(slY.value, 15, 0, 100), hero_x: num(slX.value, 50, 0, 100) }).eq("id", p.id).then(function (x) {
+          sb.from("photos").update({ hero_pos: num(slY.value, 15, 0, 100), hero_x: num(slX.value, 50, 0, 100), hero_zoom: num(slZ.value, 100, 100, 300) }).eq("id", p.id).then(function (x) {
             if (x.error) return say("Could not save framing: " + x.error.message, false);
             say("Banner framing saved.", true);
           });
         }
-        slY.addEventListener("input", paint); slX.addEventListener("input", paint);
-        slY.addEventListener("change", save); slX.addEventListener("change", save);
+        slY.addEventListener("input", paint); slX.addEventListener("input", paint); slZ.addEventListener("input", paint);
+        slY.addEventListener("change", save); slX.addEventListener("change", save); slZ.addEventListener("change", save);
         var frame = el("div", { style: "margin:6px 0" }, [
           el("span", { "class": "hint", text: "Banner preview. Up / down:" }), prev, slY,
-          el("span", { "class": "hint", text: "Left / right:", style: "display:block;margin-top:4px" }), slX
+          el("span", { "class": "hint", text: "Left / right:", style: "display:block;margin-top:4px" }), slX,
+          el("span", { "class": "hint", text: "Zoom (left = whole photo, right = closer):", style: "display:block;margin-top:4px" }), slZ
         ]);
         frame.hidden = !p.show_home;
 
