@@ -221,8 +221,7 @@
     var pw = o.prev.clientWidth;
     if (!pw) return;
     var k = pw / w;
-    o.t1.style.fontSize = (Math.min(57.6, Math.max(35.2, w * 0.06)) * k) + "px";
-    o.t2.style.fontSize = (Math.min(27.2, Math.max(20, w * 0.03)) * k) + "px";
+    o.t2.style.fontSize = ((Math.min(27.2, Math.max(20, w * 0.03)) + 2.667) * k) + "px";
   }
   window.addEventListener("resize", function () { previews.forEach(layoutPreview); });
 
@@ -252,11 +251,10 @@
         var zoom = num(p.hero_zoom, 100, 100, 300);
         var pimg = el("img", { src: pubUrl(p.path), alt: "", style: "width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:" + posX + "% " + posY + "%;transform-origin:" + posX + "% " + posY + "%;transform:scale(" + (zoom / 100) + ")" });
         var shade = el("div", { style: "position:absolute;inset:0;padding:0;display:block;background:linear-gradient(180deg,rgba(8,38,43,.45),rgba(8,38,43,.7));pointer-events:none" });
-        var t1 = el("div", { style: "padding:0;font-family:Georgia,serif;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)", text: "Wagging Hearts Club" });
         var t2 = el("div", { style: "padding:0;font-family:Georgia,serif;font-style:italic;line-height:1.3;color:#fff", text: "Bringing smiles, one wag at a time." });
-        var words = el("div", { style: "position:absolute;inset:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;pointer-events:none" }, [t1, t2]);
+        var words = el("div", { style: "position:absolute;inset:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;pointer-events:none" }, [t2]);
         var prev = el("div", { style: "position:relative;display:block;padding:0;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#154f56;margin:4px 0 10px" }, [pimg, shade, words]);
-        var pv = { prev: prev, t1: t1, t2: t2 };
+        var pv = { prev: prev, t2: t2 };
         previews.push(pv);
         var slY = el("input", { type: "range", min: "0", max: "100", value: String(posY), "aria-label": "Banner framing, top to bottom" });
         var slX = el("input", { type: "range", min: "0", max: "100", value: String(posX), "aria-label": "Banner framing, left to right" });
