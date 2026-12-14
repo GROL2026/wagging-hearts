@@ -232,7 +232,7 @@
       previews = [];
       list.style.gridTemplateColumns = "repeat(auto-fill,minmax(320px,1fr))";
       if (!$("photo-hint")) {
-        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). The preview is the shape of the real banner on this screen. Use the sliders to choose which part of the photo shows. If none are ticked, the newest photos are used." }), list);
+        list.parentNode.insertBefore(el("p", { id: "photo-hint", "class": "hint", text: "Tick “Show on home page” to put a photo in the rotating banner at the top of the home page (up to 8). The preview is the shape of the real banner on this screen. Use the sliders to choose which part of the photo shows. If none are ticked, the newest photos are used. Tick “Use on About Us page” on one photo to show it in the upper right of the About Us page (only one at a time)." }), list);
       }
       if (!r.data.length) list.appendChild(el("p", { "class": "empty", text: "No photos yet." }));
       r.data.forEach(function (p) {
@@ -304,8 +304,26 @@
           });
         });
         var lab = el("label", { style: "display:flex;gap:8px;align-items:center;font-size:.9rem;margin:4px 0" }, [cb, document.createTextNode("Show on home page")]);
+        // only one photo can be the About Us photo: ticking this one clears the others
+        var cbA = el("input", { type: "checkbox", style: "width:auto;flex:none" });
+        cbA.checked = !!p.show_about;
+        cbA.addEventListener("change", function () {
+          var want = cbA.checked;
+          cbA.disabled = true;
+          var step = want ? sb.from("photos").update({ show_about: false }).neq("id", p.id).eq("show_about", true) : Promise.resolve({});
+          step.then(function (y) {
+            if (y.error) { cbA.disabled = false; cbA.checked = !want; return say("Could not update: " + y.error.message, false); }
+            return sb.from("photos").update({ show_about: want }).eq("id", p.id).then(function (x) {
+              cbA.disabled = false;
+              if (x.error) { cbA.checked = !want; return say("Could not update: " + x.error.message, false); }
+              say(want ? "This is now the About Us photo." : "About Us photo removed.", true);
+              loadPhotos();
+            });
+          });
+        });
+        var labA = el("label", { style: "display:flex;gap:8px;align-items:center;font-size:.9rem;margin:4px 0" }, [cbA, document.createTextNode("Use on About Us page")]);
         card.appendChild(thumb);
-        card.appendChild(el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, frame, del]));
+        card.appendChild(el("div", {}, [el("span", { text: p.caption || "(no caption)" }), lab, labA, frame, del]));
         list.appendChild(card);
         layoutCard(!!p.show_home);
       });
