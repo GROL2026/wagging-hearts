@@ -64,9 +64,10 @@ html.rec #recover[hidden]{display:block!important}
     <div class="admin-bar">
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tab-teams" aria-selected="true">Teams</button>
-        <button type="button" role="tab" id="tab-visits" aria-selected="false">Paw Prints</button>
+        <button type="button" role="tab" id="tab-visits" aria-selected="false">Events</button>
         <button type="button" role="tab" id="tab-memorial" aria-selected="false">In Memory</button>
         <button type="button" role="tab" id="tab-photos" aria-selected="false">Photos</button>
+        <button type="button" role="tab" id="tab-qr" aria-selected="false">QR Code</button>
         <button type="button" role="tab" id="tab-stats" aria-selected="false">Stats</button>
         <button type="button" role="tab" id="tab-account" aria-selected="false">Account</button>
       </div>
@@ -168,6 +169,19 @@ html.rec #recover[hidden]{display:block!important}
       <div class="pgrid" id="photo-list"></div>
     </div>
 
+    <div id="pane-qr" hidden>
+      <div class="panel" style="max-width:560px">
+        <h2>Website QR code</h2>
+        <p>Scanning this with a phone camera opens https://wagginghearts.fairclouds.com/. Use it on flyers, handouts, business cards and shirts.</p>
+        <p><img src="../images/qr-code.svg" width="260" height="326" alt="QR code that opens the Wagging Hearts Club website" style="max-width:100%;height:auto;border-radius:12px;box-shadow:var(--shadow)"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" type="button" id="qr-png">Download PNG</button>
+          <a class="btn ghost" id="qr-svg" href="../images/qr-code.svg" download="Wagging Hearts Club QR.svg">Download SVG</a>
+        </div>
+        <p class="hint">PNG is for email, social media and Word. SVG is for printing and stays sharp at any size. When you print it, keep it at least 1.5 inches (4 cm) wide so phones can read it.</p>
+      </div>
+    </div>
+
     <div id="pane-stats" hidden>
       <div class="panel" id="stats-setup" hidden>
         <h2>Connect visitor stats</h2>
@@ -226,5 +240,6 @@ html.rec #recover[hidden]{display:block!important}
 <script src="visits.js"></script>
 <script src="memorial.js"></script>
 <script src="account.js"></script>
+<script src="qr.js"></script>
 </body>
 </html>
