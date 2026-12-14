@@ -20,9 +20,9 @@ section.block{padding:64px 0}
 
 /* ---- header and navigation ---- */
 header.site{background:var(--card);border-bottom:1px solid var(--line)}
-header.site .wrap{padding-top:14px;padding-bottom:14px}
+header.site .wrap{padding-top:4px;padding-bottom:4px}
 .brand{font-size:1.4rem;display:flex;align-items:center}
-.brand img{height:72px;width:72px;display:block}
+.brand img{height:92px;width:92px;display:block}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 nav.main{align-items:center;gap:2px}
 nav.main a{padding:8px 14px;font-size:1rem;font-weight:500}

@@ -54,7 +54,7 @@
     });
     var brand = el("a", { "class": "brand", href: "index.html" });
     brand.setAttribute("aria-label", "Wagging Hearts Club, home");
-    brand.appendChild(el("img", { src: "images/logo.jpg", alt: "Wagging Hearts Club Therapy Dogs logo", width: "72", height: "72" }));
+    brand.appendChild(el("img", { src: "images/logo.jpg", alt: "Wagging Hearts Club Therapy Dogs logo", width: "92", height: "92" }));
     var toggle = el("button", { "class": "nav-toggle", type: "button", "aria-expanded": "false", "aria-controls": "main-nav", text: "Menu" });
     toggle.addEventListener("click", function () {
       var open = hdr.classList.toggle("open");
