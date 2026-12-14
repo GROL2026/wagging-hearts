@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Admin | Wagging Hearts Club</title>
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="help.css">
 <style>
 .statcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px}
 .statcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
@@ -71,7 +72,10 @@ html.rec #recover[hidden]{display:block!important}
         <button type="button" role="tab" id="tab-stats" aria-selected="false">Stats</button>
         <button type="button" role="tab" id="tab-account" aria-selected="false">Account</button>
       </div>
-      <button class="btn ghost small" id="signout" type="button">Sign out</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" id="tab-help" type="button" aria-selected="false">? Help</button>
+        <button class="btn ghost small" id="signout" type="button">Sign out</button>
+      </div>
     </div>
     <div id="out" role="status"></div>
 
@@ -219,6 +223,334 @@ html.rec #recover[hidden]{display:block!important}
       </div>
     </div>
 
+    <div id="pane-help" class="help" hidden>
+
+      <div class="help-hero">
+        <div>
+          <h2>Admin Help</h2>
+          <p>Step-by-step instructions for everything on this page. Anything you save here appears on the public website, usually right away.</p>
+        </div>
+        <div class="help-actions">
+          <a class="btn" href="Wagging-Hearts-Admin-Quick-Start-Guide.pdf" download="Wagging Hearts Admin Quick-Start Guide.pdf">Download the 1-page guide (PDF)</a>
+          <a class="btn ghost" href="Wagging-Hearts-Admin-Quick-Start-Guide.pdf" target="_blank" rel="noopener">Open it in a new tab</a>
+        </div>
+      </div>
+
+      <div class="help-find">
+        <label for="help-search">Looking for something? <span class="hint">Type a word, like photo, password or delete</span></label>
+        <input id="help-search" type="search" autocomplete="off" placeholder="Search the help">
+        <div class="help-jump" id="help-jump" role="navigation" aria-label="Jump to a help section">
+          <button type="button" data-go="help-start">Start here</button>
+          <button type="button" data-go="help-teams">Teams</button>
+          <button type="button" data-go="help-visits">Event Photos</button>
+          <button type="button" data-go="help-memorial">In Memory</button>
+          <button type="button" data-go="help-photos">Photos</button>
+          <button type="button" data-go="help-qr">QR Code</button>
+          <button type="button" data-go="help-stats">Stats</button>
+          <button type="button" data-go="help-account">Account</button>
+          <button type="button" data-go="help-fix">Something went wrong?</button>
+        </div>
+        <p class="hint" id="help-none" hidden>Nothing matches that. Try one short word, or clear the box to see everything.</p>
+      </div>
+
+      <!-- ===================== START HERE ===================== -->
+      <details class="hsec" id="help-start" open>
+        <summary><span class="hnum">1</span> Start here: signing in and finding your way</summary>
+        <div class="hbody">
+          <h3>What this page is</h3>
+          <p>This is the control room for <b>wagginghearts.fairclouds.com</b>. You add, change and remove the things visitors see: the teams, the event photos, the tributes, and the pictures on the home, About Us and Contact Us pages.</p>
+
+          <h3>How to sign in</h3>
+          <ol class="steps">
+            <li>Go to <b>wagginghearts.fairclouds.com/admin</b> in your web browser.</li>
+            <li>Type your email and your password.</li>
+            <li>Click <span class="ui">Sign in</span>. You will see a row of tabs across the top.</li>
+          </ol>
+          <p class="tip"><b>Forgot your password?</b> On the sign-in screen click <span class="ui">Forgot your password?</span>, type your admin email, and click <span class="ui">Email me a reset link</span>. See the <a href="#help-account" data-go="help-account">Account section</a> for the whole walk-through.</p>
+
+          <h3>What do you want to do?</h3>
+          <table class="hmap">
+            <thead><tr><th>I want to&hellip;</th><th>Click this tab</th></tr></thead>
+            <tbody>
+              <tr><td>Add, change or remove a therapy dog team</td><td><span class="ui">Teams</span></td></tr>
+              <tr><td>Post photos and notes from a visit or event</td><td><span class="ui">Event Photos</span></td></tr>
+              <tr><td>Remember a dog who has passed away</td><td><span class="ui">In Memory</span></td></tr>
+              <tr><td>Upload photos, or choose the picture on the home, About Us or Contact Us page</td><td><span class="ui">Photos</span></td></tr>
+              <tr><td>Get the website QR code for flyers and shirts</td><td><span class="ui">QR Code</span></td></tr>
+              <tr><td>See how many people visit the website</td><td><span class="ui">Stats</span></td></tr>
+              <tr><td>Change my password</td><td><span class="ui">Account</span></td></tr>
+            </tbody>
+          </table>
+
+          <h3>The green and red messages</h3>
+          <p>After you save, delete or upload, a message appears near the top of the page, just under the tabs.</p>
+          <p><span class="msg ok" style="display:inline-block;margin:0">Green</span> means it worked. <span class="msg err" style="display:inline-block;margin:0">Red</span> means something went wrong: read the message, fix what it says, and try again. If you are not sure, see <a href="#help-fix" data-go="help-fix">Something went wrong?</a></p>
+
+          <h3>When you are finished</h3>
+          <p>Click <span class="ui">Sign out</span> at the top right, especially on a computer that other people use.</p>
+        </div>
+      </details>
+
+      <!-- ===================== TEAMS ===================== -->
+      <details class="hsec" id="help-teams">
+        <summary><span class="hnum">2</span> Teams: the dogs and handlers</summary>
+        <div class="hbody">
+          <p class="where"><b>Shows on the website:</b> the <b>Our Teams</b> page (menu: Our Teams, then Meet the Teams).</p>
+
+          <h3>Add a team</h3>
+          <ol class="steps">
+            <li>Click the <span class="ui">Teams</span> tab. The <b>Add a team</b> form is at the top.</li>
+            <li>Type the <b>Dog&rsquo;s name</b> and the <b>Handler&rsquo;s name</b>. Both are required.</li>
+            <li>Type the <b>Breed</b>. This one is optional.</li>
+            <li>To add a picture, click <span class="ui">Choose file</span> next to <b>Photo</b> and pick one from your computer. A framing preview and three sliders appear.</li>
+            <li>Move the sliders until the preview looks right. The preview shows exactly what visitors will see.
+              <ul>
+                <li><b>Zoom:</b> all the way left shows the whole photo; moving right zooms in closer.</li>
+                <li><b>Left / right:</b> slides the photo sideways inside the frame.</li>
+                <li><b>Up / down:</b> all the way left shows the top of the photo; all the way right shows the bottom.</li>
+                <li>Made a mess? Click <span class="ui">Reset framing</span> to start over.</li>
+              </ul>
+            </li>
+            <li><b>Display order</b> decides who shows first. Teams with a lower number come first. If you leave everyone at 0, teams are listed alphabetically by the dog&rsquo;s name.</li>
+            <li>Click <span class="ui">Save team</span>. When you see the green message <b>Team saved.</b>, you are done.</li>
+          </ol>
+          <p class="tip"><b>Tip:</b> a photo where the dog&rsquo;s face is near the middle works best. Use the sliders to bring the face into the frame.</p>
+
+          <h3>Change a team</h3>
+          <ol class="steps">
+            <li>Scroll down to the <b>Current teams</b> list and click <span class="ui">Edit</span> next to the team.</li>
+            <li>The form at the top fills in with that team&rsquo;s details. Change what you need.</li>
+            <li>Only choose a new photo if you want to <b>replace</b> the old one. Leave the photo box alone to keep the current picture.</li>
+            <li>Click <span class="ui">Save team</span>. Changed your mind? Click <span class="ui">Cancel edit</span>.</li>
+          </ol>
+
+          <h3>Remove a team</h3>
+          <ol class="steps">
+            <li>In the <b>Current teams</b> list, click <span class="ui">Delete</span> next to the team.</li>
+            <li>A box asks if you are sure. Click <b>OK</b> to delete, or <b>Cancel</b> to keep the team.</li>
+          </ol>
+          <p class="warn"><b>Careful:</b> deleting a team also deletes its photo, and it cannot be undone.</p>
+        </div>
+      </details>
+
+      <!-- ===================== EVENT PHOTOS ===================== -->
+      <details class="hsec" id="help-visits">
+        <summary><span class="hnum">3</span> Event Photos: visits and events</summary>
+        <div class="hbody">
+          <p class="where"><b>Shows on the website:</b> the <b>Event Photos</b> page, a timeline with the newest visit first.</p>
+
+          <h3>Add a visit or event</h3>
+          <ol class="steps">
+            <li>Click the <span class="ui">Event Photos</span> tab.</li>
+            <li>Pick the <b>Date</b> (required). Click the little calendar to choose it.</li>
+            <li>Type a <b>Title</b> (required), for example <i>Reading with the kids</i>.</li>
+            <li>Type the <b>Location</b> (required), for example <i>Medina Public Library</i>.</li>
+            <li>Under <b>What happened</b>, write a sentence or two (optional).</li>
+            <li>Click <span class="ui">Choose files</span> next to <b>Add photos</b>. To pick several at once, hold the <b>Ctrl</b> key (<b>Cmd</b> on a Mac) while you click each photo, then click <b>Open</b>.</li>
+            <li>Click <span class="ui">Save</span>. A progress bar fills while the photos upload. <b>Wait until it finishes</b> and you see the green message.</li>
+          </ol>
+          <p class="tip"><b>The first photo is the cover.</b> It is the picture shown on the timeline, so choose your best one first.</p>
+
+          <h3>Change a visit</h3>
+          <ol class="steps">
+            <li>Scroll to <b>All visits and events</b> and click <span class="ui">Edit</span> next to the visit.</li>
+            <li>Change the date, title, location or description as needed.</li>
+            <li>Photos already on the visit are shown under <b>Photos on this visit</b>. Click <span class="ui">Remove</span> under a photo to take it off.</li>
+            <li>Any photos you add now are <b>added to</b> the ones already there.</li>
+            <li>Click <span class="ui">Save</span>.</li>
+          </ol>
+
+          <h3>Delete a visit</h3>
+          <p>Click <span class="ui">Delete</span> next to it, then <b>OK</b> in the box that appears.</p>
+          <p class="warn"><b>Careful:</b> this deletes the visit <b>and all its photos</b>, and cannot be undone.</p>
+        </div>
+      </details>
+
+      <!-- ===================== IN MEMORY ===================== -->
+      <details class="hsec" id="help-memorial">
+        <summary><span class="hnum">4</span> In Memory: honoring dogs we have lost</summary>
+        <div class="hbody">
+          <p class="where"><b>Shows on the website:</b> the <b>Forever in Our Hearts</b> page (menu: Our Teams, then Forever in Our Hearts).</p>
+
+          <h3>Add a tribute</h3>
+          <ol class="steps">
+            <li>Click the <span class="ui">In Memory</span> tab.</li>
+            <li>Type the <b>Dog&rsquo;s name</b>. This is the only required box.</li>
+            <li>Optional: the <b>Handler&rsquo;s name</b>, and the <b>Years</b>, for example <i>2012 - 2024</i>.</li>
+            <li>Optional: a few warm words in <b>Tribute</b>. A sentence or two is plenty.</li>
+            <li>Optional: choose a <b>Photo</b>. Tribute photos are shown <b>in full and never cropped</b>, so there are no sliders to set.</li>
+            <li><b>Display order:</b> a lower number shows first.</li>
+            <li>Click <span class="ui">Save tribute</span> and look for the green message.</li>
+          </ol>
+
+          <h3>Change or remove a tribute</h3>
+          <p>Scroll to <b>All tributes</b>. Click <span class="ui">Edit</span> to change one (choose a new photo only to replace the old one, then <span class="ui">Save tribute</span>), or <span class="ui">Delete</span> to remove it.</p>
+          <p class="warn"><b>Careful:</b> deleting cannot be undone.</p>
+        </div>
+      </details>
+
+      <!-- ===================== PHOTOS ===================== -->
+      <details class="hsec" id="help-photos">
+        <summary><span class="hnum">5</span> Photos: uploading, and choosing the big pictures</summary>
+        <div class="hbody">
+          <p class="where"><b>This tab controls:</b> the rotating banner on the <b>home page</b>, the picture on <b>About Us</b>, and the picture on <b>Contact Us</b>.</p>
+
+          <h3>Upload photos</h3>
+          <ol class="steps">
+            <li>Click the <span class="ui">Photos</span> tab. The <b>Upload photos</b> box is at the top.</li>
+            <li>Click <span class="ui">Choose files</span>. Hold <b>Ctrl</b> (<b>Cmd</b> on a Mac) to pick several photos, then click <b>Open</b>.</li>
+            <li>Optional: type a <b>Caption</b>. <b>The same caption is used for every photo you picked</b>, so upload photos that need different captions in separate batches. The caption also helps visitors who use screen readers.</li>
+            <li>Click <span class="ui">Upload</span> and wait for the progress bar to finish. You will see <b>&ldquo;3 photos uploaded.&rdquo;</b> (or however many).</li>
+          </ol>
+          <p class="tip"><b>Do not worry about photo size.</b> Upload the original from your phone or camera. The site shrinks it automatically.</p>
+          <p>Your uploaded photos appear in the <b>All photos</b> list below, newest first. Uploading a photo does not put it on a page by itself. You choose where it goes with the tick boxes below.</p>
+
+          <h3>Put a photo on a page: the three tick boxes</h3>
+          <p>Every photo in <b>All photos</b> has three tick boxes. Tick one to use that photo in that place. Untick it to take the photo out of that place again.</p>
+
+          <div class="places">
+            <div class="place">
+              <h4><span class="ui">Show on home page</span></h4>
+              <p>Puts the photo in the <b>rotating banner</b> at the top of the home page.</p>
+              <ul>
+                <li>You can tick up to <b>8</b> photos. They take turns.</li>
+                <li>When you tick one, the card opens a <b>banner preview</b> and three sliders (up/down, left/right, zoom). Slide them until the part you want shows. They save by themselves when you let go: look for <b>&ldquo;Banner framing saved.&rdquo;</b></li>
+                <li>The preview is the shape of the real banner on <b>your screen</b>, so a wide screen shows a wider banner.</li>
+                <li>If you tick <b>none</b>, the site automatically uses the 8 newest photos.</li>
+              </ul>
+            </div>
+            <div class="place">
+              <h4><span class="ui">Use on About Us page</span></h4>
+              <p>Shows the photo in the <b>upper right</b> of the About Us page. It is a fixed size, and the page text sits beside it.</p>
+              <ul>
+                <li><b>Only one</b> photo at a time. Ticking a new one automatically unticks the old one.</li>
+                <li>Untick it, and the About Us page simply has no photo.</li>
+              </ul>
+            </div>
+            <div class="place">
+              <h4><span class="ui">Use on Contact Us page</span></h4>
+              <p>Shows the photo in the <b>upper left</b> of the Contact Us page, with all the text wrapping around it.</p>
+              <ul>
+                <li><b>Only one</b> photo at a time, just like About Us.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="tip"><b>Choosing the About Us and Contact Us photos:</b> the picture is shown in a tall frame (a bit taller than it is wide), and the edges are trimmed to fit. A photo where the people and dog are in the middle or upper middle works best. A photo with someone at the far edge may get cut off.</p>
+          <p>After you tick a box, you will see a green message such as <b>&ldquo;This is now the About Us photo.&rdquo;</b> Then open the public page and refresh it to see the result.</p>
+
+          <h3>Delete a photo</h3>
+          <p>Click <span class="ui">Delete</span> on the photo, then <b>OK</b>.</p>
+          <p class="warn"><b>Careful:</b> the photo is erased for good. If it was ticked for the home page, About Us or Contact Us, it disappears from there too.</p>
+        </div>
+      </details>
+
+      <!-- ===================== QR ===================== -->
+      <details class="hsec" id="help-qr">
+        <summary><span class="hnum">6</span> QR Code: for flyers, shirts and handouts</summary>
+        <div class="hbody">
+          <p>When someone points a phone camera at this code, it opens <b>wagginghearts.fairclouds.com</b>.</p>
+          <ol class="steps">
+            <li>Click the <span class="ui">QR Code</span> tab.</li>
+            <li>Click <span class="ui">Download PNG</span> if you will put it in an <b>email, a social media post or a Word document</b>.</li>
+            <li>Click <span class="ui">Download SVG</span> if you will <b>print</b> it (flyers, banners, shirts). An SVG stays sharp at any size, so hand this one to a print shop.</li>
+          </ol>
+          <p class="warn"><b>Size matters:</b> when printed, keep the code at least <b>1.5 inches (4 cm) wide</b> or phones may not be able to read it. Keep the white border around it, and do not stretch it.</p>
+        </div>
+      </details>
+
+      <!-- ===================== STATS ===================== -->
+      <details class="hsec" id="help-stats">
+        <summary><span class="hnum">7</span> Stats: how many people visit</summary>
+        <div class="hbody">
+          <p>This tab shows how many people look at the website. It does not show who they are.</p>
+          <ol class="steps">
+            <li>Click the <span class="ui">Stats</span> tab.</li>
+            <li>Use the <b>Show</b> box to choose the <b>last 7, 30 or 90 days</b>.</li>
+            <li>The numbers at the top are the totals. <b>Visits per day</b> is a bar chart: a taller bar is a busier day.</li>
+            <li>Below that you will find the <b>top pages</b>, <b>where visitors come from</b>, their <b>countries</b>, and the <b>browsers and devices</b> they use.</li>
+          </ol>
+          <p><span class="ui">Refresh</span> reloads the numbers. <span class="ui">Open full GoatCounter</span> opens the detailed statistics site in a new tab.</p>
+          <p class="warn"><b>Leave <span class="ui">Disconnect</span> alone</b> unless Wayne asks you to press it. It removes the saved link to the statistics service. If this tab ever asks you for a &ldquo;GoatCounter API token&rdquo;, you do not need to do anything. Just let Wayne know.</p>
+        </div>
+      </details>
+
+      <!-- ===================== ACCOUNT ===================== -->
+      <details class="hsec" id="help-account">
+        <summary><span class="hnum">8</span> Account: your password</summary>
+        <div class="hbody">
+          <h3>Change your password</h3>
+          <ol class="steps">
+            <li>Click the <span class="ui">Account</span> tab.</li>
+            <li>Type your <b>Current password</b>.</li>
+            <li>Type a <b>New password</b>, then type it again in <b>Confirm new password</b>. It must be <b>at least 10 characters</b> and different from the old one.</li>
+            <li>Click <span class="ui">Change password</span>. Any other device where you were signed in is signed out.</li>
+          </ol>
+          <p class="tip"><b>Tip:</b> a short sentence you will remember makes a strong password, for example <i>three-happy-dogs-in-June</i>. Do not reuse a password from another website.</p>
+
+          <h3>If you forgot your password</h3>
+          <ol class="steps">
+            <li>Click <span class="ui">Sign out</span> (if you are signed in) to reach the sign-in screen.</li>
+            <li>Click <span class="ui">Forgot your password?</span></li>
+            <li>Type your admin email and click <span class="ui">Email me a reset link</span>.</li>
+            <li>Open the email and click the link. It brings you back to a <b>Choose a new password</b> page.</li>
+            <li>Type the new password twice and click <span class="ui">Save new password</span>. Then sign in as usual.</li>
+          </ol>
+          <p>No email after a few minutes? Check your spam or junk folder. Still nothing? Ask Wayne.</p>
+          <p class="warn"><b>Never share your password.</b> Every admin has their own sign-in. Need another admin added? Ask Wayne.</p>
+        </div>
+      </details>
+
+      <!-- ===================== FIX ===================== -->
+      <details class="hsec" id="help-fix">
+        <summary><span class="hnum">9</span> Something went wrong? Quick fixes</summary>
+        <div class="hbody">
+          <dl class="faq">
+            <dt>I saved a change but I do not see it on the website.</dt>
+            <dd>Open the public page and force a fresh copy: press <b>Ctrl + F5</b> (Windows) or <b>Cmd + Shift + R</b> (Mac). On a phone, close the page and open it again. Your browser sometimes keeps an old copy of a page.</dd>
+
+            <dt>I got a red message when I saved.</dt>
+            <dd>Read it first. Then check that every required box is filled in (the ones marked required), that your internet is working, and try again. If it keeps happening, sign out, sign back in and repeat the step.</dd>
+
+            <dt>A photo will not upload.</dt>
+            <dd>Try a different photo, or a JPG or PNG copy of the same photo. Some phone photo formats cannot be read by every browser. On a slow connection with many large photos, upload fewer at a time and wait for the progress bar to finish.</dd>
+
+            <dt>The page asks me to sign in again.</dt>
+            <dd>That is normal after you have been away for a while. Sign in again and carry on.</dd>
+
+            <dt>I ticked a box on a photo but the page did not change.</dt>
+            <dd>Check that you saw the green message, then refresh the public page (see the first answer above). Remember that About Us and Contact Us hold only one photo each, so ticking a different photo replaces the first one.</dd>
+
+            <dt>My About Us or Contact Us photo looks cut off.</dt>
+            <dd>That photo is shown in a fixed tall frame, and the edges are trimmed to fit. Choose a photo where the people and dog are near the middle, or a tall (portrait) photo.</dd>
+
+            <dt>I deleted something by mistake.</dt>
+            <dd>Deleting cannot be undone. Add it again using the steps in this help, and let Wayne know if a lot was lost.</dd>
+
+            <dt>Someone else is editing at the same time.</dt>
+            <dd>That works, but if you both change the same item, the last person to click Save wins. Refresh this page to see the latest version before you edit.</dd>
+
+            <dt>I still need help.</dt>
+            <dd>Ask Wayne. Tell him which tab you were on, what you clicked, and what message you saw. A quick phone photo of the screen helps a lot.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details class="hsec" id="help-habits">
+        <summary><span class="hnum">10</span> Good habits</summary>
+        <div class="hbody">
+          <ul class="habits">
+            <li><b>Look for the green message</b> after every save, delete or upload.</li>
+            <li><b>Check the public page</b> after a change, then refresh it.</li>
+            <li><b>Pause before you press Delete.</b> It cannot be undone.</li>
+            <li><b>Every admin can change everything</b>, so double-check before you save.</li>
+            <li><b>Sign out</b> when you are done on a shared computer.</li>
+          </ul>
+        </div>
+      </details>
+
+      <p class="hint" style="text-align:center;margin-top:18px">Wagging Hearts Club &bull; Bringing smiles, one wag at a time.</p>
+    </div>
+
     <div id="pane-account" hidden>
       <div class="panel" style="max-width:520px">
         <h2>Change your password</h2>
@@ -241,5 +573,6 @@ html.rec #recover[hidden]{display:block!important}
 <script src="memorial.js"></script>
 <script src="account.js"></script>
 <script src="qr.js"></script>
+<script src="help.js"></script>
 </body>
 </html>

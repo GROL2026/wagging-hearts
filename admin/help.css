@@ -1,0 +1,62 @@
+/* Admin Help pane */
+#tab-help[aria-selected="true"]{background:var(--teal);color:var(--bg)}
+.tabs{flex-wrap:wrap} /* tabs wrap on narrow screens instead of running off the side */
+.help{max-width:900px;margin:0 auto}
+.help-hero{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#154f56,#1f6f78);color:#fff;border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.help-hero h2{color:#fff;font-size:1.9rem;margin:0 0 6px}
+.help-hero p{margin:0;max-width:46ch;color:#e3f3f5}
+.help-actions{display:flex;gap:8px;flex-wrap:wrap}
+.help-hero .btn.ghost{color:#fff;border-color:#fff}
+.help-find{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:16px}
+.help-find label{display:block;font-weight:700;margin-bottom:6px}
+.help-find input[type=search]{width:100%;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.help-jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.help-jump button{border:2px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;padding:5px 13px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+.help-jump button:hover{background:var(--teal);color:var(--bg)}
+
+.hsec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;scroll-margin-top:90px}
+.hsec>summary{list-style:none;cursor:pointer;padding:16px 18px;font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700;display:flex;gap:12px;align-items:center}
+.hsec>summary::-webkit-details-marker{display:none}
+.hsec>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(45deg);transition:transform .15s;flex:none;margin-top:-4px}
+.hsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.hsec[open]>summary{border-bottom:1px solid var(--line)}
+.hsec>summary:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.hnum{flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--bg);font:700 1rem system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+
+.hbody{padding:6px 20px 20px}
+.hbody h3{font-size:1.12rem;margin:22px 0 8px;color:var(--teal-dark)}
+.hbody p,.hbody li{line-height:1.6}
+.where{background:var(--sand);border-radius:10px;padding:8px 12px;margin:14px 0 0}
+.ui{display:inline-block;background:var(--sand);border:1px solid var(--line);border-radius:7px;padding:0 8px;font-weight:600;font-size:.92em;white-space:nowrap;line-height:1.5}
+
+.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0}
+.steps>li{counter-increment:s;position:relative;padding:5px 0 10px 44px;min-height:34px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps ul{margin:8px 0 0;padding-left:20px}
+
+.tip,.warn{border-radius:10px;padding:10px 14px;margin:14px 0;border-left:6px solid}
+.tip{background:#e6f6fb;border-color:#02b0e2}
+.warn{background:#fdeeea;border-color:var(--coral)}
+@media (prefers-color-scheme: dark){.tip,.warn{background:var(--sand)}}
+
+.hmap{width:100%;border-collapse:collapse;margin:8px 0}
+.hmap th,.hmap td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.hmap th{font-size:.9rem;color:var(--muted)}
+
+.places{display:grid;gap:12px;margin:10px 0}
+.place{border:2px solid var(--line);border-radius:12px;padding:4px 16px 8px}
+.place h4{margin:12px 0 4px;font-size:1.05rem}
+.place ul{margin:6px 0 4px;padding-left:20px}
+
+.faq dt{font-weight:700;margin-top:16px}
+.faq dd{margin:4px 0 0;padding-left:14px;border-left:4px solid var(--line)}
+.habits{padding-left:20px}
+.habits li{margin:6px 0}
+
+.helplink{margin:0 0 10px;text-align:right}
+.helplink button{background:none;border:0;padding:0;font:inherit;color:var(--teal);font-weight:600;text-decoration:underline;cursor:pointer}
+@media (max-width:600px){
+  .hsec>summary{font-size:1.1rem;padding:14px}
+  .hbody{padding:4px 14px 16px}
+  .help-hero{padding:18px}
+}
