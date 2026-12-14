@@ -95,3 +95,11 @@ footer.site a{color:#fff}
 footer.site .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-bottom:14px}
 footer.site .flinks a{text-decoration:none;font-weight:500}
 footer.site .flinks a:hover{text-decoration:underline}
+
+/* phones only: make the hero text easier to read over busy photos */
+@media (max-width:600px){
+  .hero2::after{background:linear-gradient(180deg,rgba(8,38,43,.65),rgba(8,38,43,.85))}
+  .hero2 .sub{font-size:1.1rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .hero2 .tag{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .hero2 h1 img{filter:drop-shadow(0 0 3px rgba(0,0,0,.75)) drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+}
