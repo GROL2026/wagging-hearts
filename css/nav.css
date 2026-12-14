@@ -101,5 +101,12 @@ footer.site .flinks a:hover{text-decoration:underline}
   .hero2::after{background:linear-gradient(180deg,rgba(8,38,43,.65),rgba(8,38,43,.85))}
   .hero2 .sub{font-size:1.1rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
   .hero2 .tag{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  /* keep everything inside the screen even when the phone's text size is set larger */
+  .hero2{grid-template-columns:minmax(0,1fr);aspect-ratio:auto;max-height:none}
+  .hero2 .inner{min-width:0;width:100%;box-sizing:border-box;padding-top:60px;padding-bottom:60px}
+  .hero2 h1{font-size:clamp(1.4rem,5.6vw,1.7rem);flex-wrap:wrap;white-space:normal;row-gap:.1em}
+  .hero2 h1 span{white-space:nowrap}
+  .hero2 h1 img{height:1.5em}
+  .hero2 .tag{font-size:clamp(1.2rem,5vw,1.5rem)}
   .hero2 h1 img{filter:drop-shadow(0 0 3px rgba(0,0,0,.75)) drop-shadow(0 2px 8px rgba(0,0,0,.5))}
 }
