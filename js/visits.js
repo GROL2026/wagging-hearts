@@ -17,7 +17,6 @@
     var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
     return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   }
-  var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 
   var lb = document.getElementById("lightbox");
   function openLightbox(url, cap) {
@@ -33,13 +32,9 @@
   }
 
   function card(v) {
-    var loc = el("p", { "class": "tl-loc" });
-    loc.innerHTML = PIN;
-    loc.appendChild(el("span", { text: v.location }));
     var kids = [
       el("div", { "class": "tl-date", text: fmt(v.visit_date) }),
-      el("h3", { text: v.title }),
-      loc
+      el("h3", { text: v.title })
     ];
     if (v.description) kids.push(el("p", { "class": "tl-desc", text: v.description }));
     var paths = v.photo_paths || [];
@@ -48,9 +43,9 @@
       paths.forEach(function (p) {
         var url = S.photoUrl(p);
         var b = el("button", { type: "button", "aria-label": "View photo from " + v.title }, [
-          el("img", { src: url, alt: v.title + " at " + v.location, loading: "lazy" })
+          el("img", { src: url, alt: v.title, loading: "lazy" })
         ]);
-        b.addEventListener("click", function () { openLightbox(url, v.title + " • " + v.location); });
+        b.addEventListener("click", function () { openLightbox(url, v.title); });
         pics.appendChild(b);
       });
       kids.push(pics);

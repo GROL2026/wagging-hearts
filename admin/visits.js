@@ -119,7 +119,7 @@
         del.addEventListener("click", function () { deleteVisit(v); });
         list.appendChild(el("div", { "class": "row" }, [
           thumb,
-          el("div", { "class": "grow" }, [el("b", { text: v.title }), el("span", { text: fmt(v.visit_date) + " • " + v.location })]),
+          el("div", { "class": "grow" }, [el("b", { text: v.title }), el("span", { text: fmt(v.visit_date) })]),
           el("div", { "class": "acts" }, [edit, del])
         ]));
       });
@@ -127,7 +127,7 @@
   }
   function editVisit(v) {
     form.id.value = v.id; form.visit_date.value = v.visit_date;
-    form.title.value = v.title; form.location.value = v.location; form.description.value = v.description || "";
+    form.title.value = v.title; form.description.value = v.description || "";
     form.photos.value = "";
     keep = (v.photo_paths || []).slice(); removed = []; renderKept();
     $("visit-form-title").textContent = "Edit " + v.title + " (new photos are added to the existing ones)";
@@ -159,10 +159,11 @@
       var row = {
         visit_date: form.visit_date.value,
         title: form.title.value.trim(),
-        location: form.location.value.trim(),
         description: form.description.value.trim() || null,
         photo_paths: keep.concat(uploaded)
       };
+      // the database column is no longer used; an empty value keeps older NOT NULL setups working
+      if (!id) row.location = "";
       return id ? sb.from("visits").update(row).eq("id", id) : sb.from("visits").insert(row);
     }).then(function (r) {
       if (r.error) throw r.error;
